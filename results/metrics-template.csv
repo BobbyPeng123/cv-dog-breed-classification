@@ -1,0 +1,3 @@
+run_id,approach,status,split_id,n_samples,accuracy,macro_f1,top3_accuracy,evidence_path
+,hog_linear_svm,pending,,,,,,
+,pretrained_features_classifier,pending,,,,,,
