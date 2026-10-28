@@ -1,0 +1,42 @@
+{
+  "method": "HOG + LinearSVC",
+  "split_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "seed": 100,
+  "counts": {
+    "train": 1206,
+    "val": 259,
+    "test": 259
+  },
+  "c_candidates": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "selection": "highest validation macro-F1, then accuracy, then lower C",
+  "selected_c": 0.01,
+  "final_fit": "train + validation",
+  "test": {
+    "accuracy": 0.2084942084942085,
+    "macro_f1": 0.20783566157074557,
+    "top3_accuracy": 0.4594594594594595
+  },
+  "class_order": [
+    "Cardigan",
+    "Chihuahua",
+    "German_shepherd",
+    "Labrador_retriever",
+    "Pembroke",
+    "Siberian_husky",
+    "beagle",
+    "golden_retriever",
+    "malamute",
+    "pug"
+  ],
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1"
+  }
+}

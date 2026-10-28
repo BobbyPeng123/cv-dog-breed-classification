@@ -5,7 +5,6 @@ from skimage.color import rgb2gray
 from skimage.feature import hog
 import numpy as np
 import pandas as pd
-import time
 
 REPO = Path(__file__).resolve().parents[1]
 IMG_ROOT = REPO.parent / "images" / "Images"
@@ -43,13 +42,15 @@ def main():
 
     # save the features
     save_to = REPO / "data" / "features"
+    save_to.mkdir(parents=True, exist_ok=True)
     np.save(save_to / "train_hog.npy", train_features)
     np.save(save_to / "val_hog.npy", val_features)
     np.save(save_to / "test_hog.npy", test_features)
     # save breeds too
-    np.save(save_to / "train_breeds.npy", train_df["breed"].values)
-    np.save(save_to / "val_breeds.npy", val_df["breed"].values)
-    np.save(save_to / "test_breeds.npy", test_df["breed"].values)
+    # Store labels as fixed-width Unicode rather than a pickled object array.
+    np.save(save_to / "train_breeds.npy", train_df["breed"].to_numpy(dtype=str))
+    np.save(save_to / "val_breeds.npy", val_df["breed"].to_numpy(dtype=str))
+    np.save(save_to / "test_breeds.npy", test_df["breed"].to_numpy(dtype=str))
 
     print("train:", train_features.shape)
     print("val:", val_features.shape)

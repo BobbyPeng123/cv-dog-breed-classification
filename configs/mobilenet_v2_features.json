@@ -1,0 +1,13 @@
+{
+  "architecture": "torchvision.models.mobilenet_v2",
+  "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+  "feature_layer": "classifier input after global average pooling",
+  "feature_dimension": 1280,
+  "preprocessing": "weights.transforms(): resize shorter side to 232, center crop 224, RGB conversion, ImageNet normalization",
+  "classifier": "StandardScaler + LinearSVC",
+  "c_candidates": [0.001, 0.01, 0.1, 1.0, 10.0],
+  "selection": "highest validation macro-F1, then validation accuracy, then lower C",
+  "final_fit": "train + validation",
+  "seed": 100,
+  "split_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a"
+}

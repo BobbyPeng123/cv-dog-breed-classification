@@ -1,0 +1,33 @@
+{
+  "architecture": "torchvision.models.mobilenet_v2",
+  "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+  "weights_url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth",
+  "feature_layer": "classifier input after global average pooling",
+  "feature_dimension": 1280,
+  "split_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "device": "mps",
+  "versions": {
+    "torch": "2.2.2",
+    "torchvision": "0.17.2"
+  },
+  "splits": {
+    "train": {
+      "count": 1206,
+      "shape": [1206, 1280],
+      "feature_sha256": "f7c393bb14f6cc03aeee2f911ceb433f3e10f70297fda5369a148d892a943256",
+      "labels_sha256": "2e89734ad48cc4a74d1b2a3ca4f5234e23b29d099b6a53ef5fc935b8496ad9fd"
+    },
+    "val": {
+      "count": 259,
+      "shape": [259, 1280],
+      "feature_sha256": "e742bad1924e5c8c413e5ca2266199df44222b0015d024c4eb0279713d49ac35",
+      "labels_sha256": "e98f8bcf82f779ad46ff789d9dd0bbf79507f800ba2589cc1fa58cc47fb45252"
+    },
+    "test": {
+      "count": 259,
+      "shape": [259, 1280],
+      "feature_sha256": "5ad6232e595a94e873d339e5b81bc25e6bfadd0ce88d241646a4c87ee5479132",
+      "labels_sha256": "a8f9b03084b4e1264ee8847d70a08f8386eb14da77a619b6d98864168a250616"
+    }
+  }
+}
