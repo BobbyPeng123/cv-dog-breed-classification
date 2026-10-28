@@ -1,0 +1,34 @@
+Dataset: third-party Stanford Dogs mirror
+Stanford train/test lists: not independently confirmed
+Revision: ee102b9a35f00829e65bdad7cda8adcfa185b400
+Manifest SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+Partitions: train 256, validation 64, test 80
+HOG: grayscale 96x96, 9 bins, 8x8 cells, 2x2 blocks
+HOG block normalization: L2-Hys
+Classifier: LinearSVC
+C candidates: 0.01, 0.1, 1, 10
+Selection: validation macro-F1, accuracy, lower C
+Selected C: 10.0
+Final fit: train plus validation, 320 images
+Test accuracy: 0.287500
+Test macro-F1: 0.286838
+Test top-3 (four classes): 0.787500
+Confusion matrix class order: n02099267-flat-coated_retriever | n02099429-curly-coated_retriever | n02099601-golden_retriever | n02099712-Labrador_retriever
+6 3 8 3
+7 5 6 2
+5 4 7 4
+4 7 4 5
+                                  precision    recall  f1-score   support
+
+ n02099267-flat-coated_retriever       0.27      0.30      0.29        20
+n02099429-curly-coated_retriever       0.26      0.25      0.26        20
+      n02099601-golden_retriever       0.28      0.35      0.31        20
+    n02099712-Labrador_retriever       0.36      0.25      0.29        20
+
+                        accuracy                           0.29        80
+                       macro avg       0.29      0.29      0.29        80
+                    weighted avg       0.29      0.29      0.29        80
+
+Scikit-learn: 1.9.1
+Scikit-image: 0.26.0
+NumPy: 2.5.3

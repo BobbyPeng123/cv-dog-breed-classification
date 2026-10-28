@@ -1,0 +1,5 @@
+breed,HOG,HSV,HOG+HSV,MobileNetV2+SVM,Original head
+n02099267-flat-coated_retriever,5,4,2,16,16
+n02099429-curly-coated_retriever,8,6,9,16,16
+n02099601-golden_retriever,4,14,12,16,16
+n02099712-Labrador_retriever,4,3,3,13,14

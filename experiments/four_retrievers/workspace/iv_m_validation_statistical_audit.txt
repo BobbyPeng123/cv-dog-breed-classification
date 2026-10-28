@@ -1,0 +1,30 @@
+PAIRED VALIDATION STATISTICAL AUDIT
+Dataset manifest SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+64 matched validation images; 16 per breed
+No network access, training, or test evaluation
+
+Accuracy and descriptive Wilson 95% intervals:
+  HOG: 21/64 = 32.8125%; Wilson interval [22.5706%, 45.0009%]
+  HSV: 27/64 = 42.1875%; Wilson interval [30.8698%, 54.3900%]
+  HOG+HSV: 26/64 = 40.6250%; Wilson interval [29.4569%, 52.8548%]
+  MobileNetV2+SVM: 61/64 = 95.3125%; Wilson interval [87.1003%, 98.3931%]
+  Original head: 62/64 = 96.8750%; Wilson interval [89.3027%, 99.1388%]
+
+Paired exact McNemar comparisons (uncorrected, exploratory):
+  HOG vs HSV: left-only=11; right-only=17; exact p=0.344928451
+  HSV vs HOG+HSV: left-only=7; right-only=6; exact p=1
+  HOG vs MobileNetV2+SVM: left-only=1; right-only=41; exact p=1.95541361e-11
+  MobileNetV2+SVM vs Original head: left-only=0; right-only=1; exact p=1
+
+Correct predictions per breed, out of 16:
+  n02099267-flat-coated_retriever: HOG=5, HSV=4, HOG+HSV=2, MobileNetV2+SVM=16, Original head=16
+  n02099429-curly-coated_retriever: HOG=8, HSV=6, HOG+HSV=9, MobileNetV2+SVM=16, Original head=16
+  n02099601-golden_retriever: HOG=4, HSV=14, HOG+HSV=12, MobileNetV2+SVM=16, Original head=16
+  n02099712-Labrador_retriever: HOG=4, HSV=3, HOG+HSV=3, MobileNetV2+SVM=13, Original head=14
+
+LIMITATIONS:
+Exploratory validation comparisons only.
+The same validation set was used for model selection.
+Tests are uncorrected for multiple comparisons.
+Wilson intervals assume independent examples.
+Pretraining overlap is not resolved by statistics.

@@ -1,0 +1,3 @@
+Images checked: 400
+Exact SHA256 duplicates: 0
+Cross-split dHash candidates: 0

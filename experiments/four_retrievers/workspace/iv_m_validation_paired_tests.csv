@@ -1,0 +1,5 @@
+first_method,second_method,first_only_correct,second_only_correct,exact_mcnemar_p
+HOG,HSV,11,17,0.344928450882
+HSV,HOG+HSV,7,6,1
+HOG,MobileNetV2+SVM,1,41,1.95541360881e-11
+MobileNetV2+SVM,Original head,0,1,1
