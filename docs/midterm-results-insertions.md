@@ -1,10 +1,14 @@
 # Minimal additions to the current midterm report
 
-Keep the current title, members, section order, and existing wording. The following two corrections and additions update the results without rewriting the report. The original Kaggle source statement refers to the team's initial experiment and is retained.
+Keep the current title, members, section order, and most existing wording. The overview describes pretrained features as one approach; the experiment section names the models and presents their results. The original Kaggle source statement refers to the team's initial experiment and is retained.
 
-## Two small corrections to existing sentences
+## Replace the method-summary paragraph in Project Overview
 
-- Change “the same set of dogs from the Stanford Dogs dataset” to “the same set of dog images from the Stanford Dogs dataset”.
+The project focuses on comparing different image classification approaches and discussing the results. We first implement a baseline model using Histogram of Oriented Gradients (HOG) features and a linear Support Vector Machine (SVM). We also implement another approach which uses features extracted from pretrained models and a lightweight SVM classifier. Both approaches are evaluated on the same set of dog images from the Stanford Dogs dataset. We also did an experiment on four retriever breeds to evaluate model performance when distinguishing visually similar breeds. The results are presented and compared in the next section of the report.
+
+## Small corrections to the ten-breed dataset paragraph
+
+- Replace “These ten breeds contain dogs that are very similar, such as Siberian Husky and Malamute, and also include dogs that look completely different, such as Labrador Retriever and Chihuahua.” with “Some of these breeds look very similar, such as Siberian Husky and Malamute, while others look quite different, such as Labrador Retriever and Chihuahua.”
 - Replace “We also used a random seed 100 to make sure every member of the group can work on the same split.” with “We also used a random seed of 100 and shared the saved split file so that every member of the group can work on the same split.”
 
 ## Under Four-Retriever Classification Experiment
@@ -13,7 +17,9 @@ This experiment uses 400 images from four retriever breeds: Flat-Coated Retrieve
 
 ## After the existing HOG paragraph
 
-The second approach uses a pretrained MobileNetV2 model to extract 1280 features from each image. The MobileNetV2 weights are kept fixed, and the extracted features are standardized before training a linear SVM classifier. For both approaches, we selected the SVM parameter C using the validation set, then trained the final classifier on the training and validation images together. Both approaches were evaluated on the same 259 test images.
+The second approach uses features extracted from pretrained models and a linear SVM classifier. We tested MobileNetV2, ResNet18, and EfficientNet-B0. Their weights are kept fixed, and the extracted features are standardized before training the classifier. For both the HOG baseline and the pretrained-feature approach, we selected the SVM parameter C using the validation set, then trained the final classifier on the training and validation images together.
+
+We first compared HOG and MobileNetV2 on the same 259 test images. The results are shown below.
 
 | Approach | Accuracy | Macro-F1 | Top-3 accuracy |
 | --- | ---: | ---: | ---: |
@@ -28,7 +34,7 @@ MobileNetV2 features performed better than HOG features on this split. However, 
 
 ## Continue with the additional experiments
 
-We also compared frozen features from pretrained ResNet18 and EfficientNet-B0 using the same preprocessing and classifier settings. A randomly initialized, frozen ResNet18 was included as a control, using three random seeds. The networks were not fine-tuned or trained from scratch. During the rerun, we found that one validation image and one test image had identical bytes in the recovered dataset. The following results exclude that test image and use the remaining 258 test images.
+We then compared the three pretrained models using the same preprocessing and classifier settings. A randomly initialized, frozen ResNet18 was included as a control, using three random seeds. Only the SVM classifiers were trained. During the rerun, we found that one validation image and one test image had identical bytes in the recovered dataset. The following results exclude that test image and use the remaining 258 test images.
 
 | Features + linear SVM | Accuracy | Macro-F1 |
 | --- | ---: | ---: |
@@ -37,11 +43,13 @@ We also compared frozen features from pretrained ResNet18 and EfficientNet-B0 us
 | Pretrained EfficientNet-B0 | 92.64% | 0.9255 |
 | Random frozen ResNet18, three-seed mean | 21.83% | 0.2076 |
 
-EfficientNet-B0 achieved the highest validation accuracy among these three pretrained models, so it is a useful candidate for our next fine-tuning experiment. These experiments evaluate image-based classification and do not establish a dog's genetic ancestry or temperament. Possible overlap with ImageNet pretraining images has not been fully checked.
+EfficientNet-B0 also achieved the highest validation accuracy (93.82%) among these three pretrained models, so it is a useful candidate for our next fine-tuning experiment.
 
 ![Ten-breed frozen-backbone comparison](figures/ten_breed_backbone_ablation.png)
 
 *Figure 2. Frozen-feature accuracy on 258 test images after excluding the recovered test image that duplicated a validation image. The random ResNet18 bar shows the mean and sample standard deviation across three initialization seeds, not a confidence interval.*
+
+These experiments evaluate image-based classification and do not establish a dog's genetic ancestry or temperament. Possible overlap with ImageNet pretraining images has not been fully checked.
 
 ## Evidence for the additions (not part of the report text)
 
