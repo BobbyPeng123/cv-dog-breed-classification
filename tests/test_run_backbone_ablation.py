@@ -78,6 +78,31 @@ class AblationEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Prediction rows"):
             ablation.evaluate(FixedClassifier(), np.ones((2, 4)), [])
 
+    def test_duplicate_bytes_require_explicit_audit_opt_in(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rows = []
+            for name, split in (("first.jpg", "val"), ("second.jpg", "test")):
+                (root / name).write_bytes(b"same bytes")
+                rows.append({"path": name, "breed": "a", "split": split,
+                             "expected_sha256": None})
+            with self.assertRaisesRegex(ValueError, "Duplicate image bytes"):
+                ablation.verify_inputs(rows, root)
+            verified = ablation.verify_inputs(rows, root, allow_duplicates=True)
+            self.assertEqual(len(ablation.duplicate_groups(verified)), 1)
+            self.assertEqual(len(verified), 2)
+
+    def test_test_sensitivity_excludes_training_and_validation_hashes(self):
+        rows = [
+            {"split": "train", "sha256": "a"},
+            {"split": "val", "sha256": "b"},
+            {"split": "test", "sha256": "b"},
+            {"split": "test", "sha256": "c"},
+            {"split": "test", "sha256": "a"},
+        ]
+        self.assertEqual(ablation.test_without_fit_duplicates(rows).tolist(),
+                         [False, False, False, True, False])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ ResNet18 already has official ImageNet pretrained weights; changing to it does n
 
 The four-retriever runner never reads its test image files. Its new Torchvision MobileNet baseline is separate from the archived ONNX MobileNet result, because the weight identity and preprocessing implementation differ. Neither archived output directory is overwritten. A separate SVM is fitted for every study and variant. Test scores are not used to select architectures or revise this fixed list.
 
+Before evaluating ten-breed models, image hashing found one exact-byte duplicate: validation `n02113186-Cardigan/n02113186_11400.jpg` and test `n02113186-Cardigan/n02113186_1030.jpg`. Because final fitting includes validation, the original 259-image test score contains one training/evaluation duplicate. The runner rejects duplicates by default. An explicit ten-breed audit option preserves the original comparison and additionally reports `test_without_fit_duplicates` on the remaining 258 images, using the same fitted classifier. This sensitivity analysis removes known exact-byte fit/evaluation overlap; it does not establish the absence of near-duplicates or pretraining overlap. The model list and tuning protocol remain unchanged. See [the duplicate audit](../results/backbone_ablation/duplicate_image_audit.json).
+
 ## Existing evidence and limitations
 
 The archived ten-breed predictions reproduce HOG accuracy 54/259 (20.85%) and MobileNet accuracy 229/259 (88.42%). The archived four-retriever MobileNet score is 61/64 (95.31%) on validation, whereas its HOG 23/80 (28.75%) is a test score. Those scores must not be combined into one same-test comparison.
@@ -30,6 +32,8 @@ Stanford Dogs was assembled from ImageNet images and annotations. The target bre
 ## Data and runtime provenance
 
 This machine initially had neither image subset. The official Stanford download endpoint was unavailable during setup, so acquisition uses the same pinned third-party mirror as the four-retriever study: `maurice-fp/stanford-dogs`, revision `ee102b9a35f00829e65bdad7cda8adcfa185b400`. Four-retriever train/validation images must match the archived SHA-256 values. Ten-breed images are matched by breed and filename and checked against the pinned mirror's hashes; without original ten-breed image hashes, exact historical byte identity is not established. Acquisition must fail on missing or ambiguous images rather than silently changing a split.
+
+The primary mirror lacks 144 required ten-breed files. They were recovered by exact breed/filename from `ksaml/Stanford_dogs`, revision `ba7ca26018707ce23888317f1e312a02882307e2`, with LFS SHA-256, size, and image-decoding checks. All 200 overlapping image identities checked between these two mirrors had matching hashes. The union of primary and supplemental provenance covers all 1,724 ten-breed and 320 four-retriever inputs. The primary acquisition's incomplete status is retained to show why the fallback was required.
 
 The local GPU was occupied. Heron and CHTC had no reusable authenticated connection. A CPU benchmark of random ResNet18 at batch size 16 with four threads processed 80 synthetic images in 0.787 seconds, approximately 102 images/second. This is an inference-only setup measurement, not end-to-end dataset timing or an accuracy result. CPU execution avoids waiting for remote login for this small frozen-feature comparison. Full fine-tuning would warrant a separate GPU run.
 

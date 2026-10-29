@@ -138,7 +138,7 @@ def load_manifest(study: str, path: Path | None = None):
     return selected, classes, digest
 
 
-def verify_inputs(rows, image_root: Path):
+def verify_inputs(rows, image_root: Path, allow_duplicates: bool = False):
     """Hash only the already-filtered image rows, preserving identity and order."""
     root = image_root.resolve()
     verified = []
@@ -152,9 +152,27 @@ def verify_inputs(rows, image_root: Path):
         if row["expected_sha256"] and digest != row["expected_sha256"]:
             raise ValueError(f"Image checksum mismatch: {path}")
         verified.append({key: row[key] for key in ("path", "breed", "split")} | {"sha256": digest})
-    if len({row["sha256"] for row in verified}) != len(verified):
+    if not allow_duplicates and len({row["sha256"] for row in verified}) != len(verified):
         raise ValueError("Duplicate image bytes in the selected input rows")
     return verified
+
+
+def duplicate_groups(rows):
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["sha256"], []).append(row)
+    return [
+        {"sha256": digest, "rows": members}
+        for digest, members in groups.items() if len(members) > 1
+    ]
+
+
+def test_without_fit_duplicates(rows):
+    """Mask test bytes unseen in the final train+validation fit; keep row order."""
+    fitted_hashes = {row["sha256"] for row in rows if row["split"] in ("train", "val")}
+    return np.asarray([
+        row["split"] == "test" and row["sha256"] not in fitted_hashes for row in rows
+    ], dtype=bool)
 
 
 class ManifestImages(Dataset):
@@ -395,6 +413,7 @@ def run_variant(args, rows, manifest_hash, name, inputs_hash, source_identity):
             write_csv(output / "validation_sweep.csv", list(sweep[0]), sweep)
             validation_metrics = save_evaluation(output, "validation", val_evaluation)
             test_metrics = None
+            deduplicated_test_metrics = None
             final_fit_seconds = None
             if args.study == "ten_breed":
                 test = partitions == "test"
@@ -404,6 +423,12 @@ def run_variant(args, rows, manifest_hash, name, inputs_hash, source_identity):
                 test_rows = [row for row in rows if row["split"] == "test"]
                 test_metrics = save_evaluation(
                     output, "test", evaluate(final_classifier, features[test], test_rows),
+                )
+                clean_test = test_without_fit_duplicates(rows)
+                clean_test_rows = [row for row, include in zip(rows, clean_test) if include]
+                deduplicated_test_metrics = save_evaluation(
+                    output, "test_without_fit_duplicates",
+                    evaluate(final_classifier, features[clean_test], clean_test_rows),
                 )
             captured = [{"category": w.category.__name__, "message": str(w.message)} for w in caught]
         limitations = [
@@ -422,6 +447,8 @@ def run_variant(args, rows, manifest_hash, name, inputs_hash, source_identity):
             ])
         else:
             limitations.append("Existing test results were visible before this extension. Keep the candidate list fixed; do not select backbones or settings by these new test outcomes.")
+            if duplicate_groups(rows):
+                limitations.append("The fixed manifest contains identical image bytes across validation and test. The original test score includes a fit/evaluation duplicate; test_without_fit_duplicates excludes test hashes seen during the final train+validation fit. This is exact-byte sensitivity analysis, not a proof of freedom from near-duplicate or pretraining overlap.")
         if name == "resnet18_random":
             limitations.append("Random control is frozen randomly initialized features, not a trained-from-scratch network. Variation across initialization seeds is not full dataset uncertainty.")
         metrics = {
@@ -431,6 +458,7 @@ def run_variant(args, rows, manifest_hash, name, inputs_hash, source_identity):
             "evaluation_split": "test" if args.study == "ten_breed" else "validation",
             "class_order": val_evaluation[3], "validation": validation_metrics,
             "test": test_metrics,
+            "test_without_fit_duplicates": deduplicated_test_metrics,
         }
         metadata = {
             "status": "completed", "study": args.study, "variant": variant,
@@ -439,6 +467,8 @@ def run_variant(args, rows, manifest_hash, name, inputs_hash, source_identity):
             "input_identity_sha256": inputs_hash, "input_count": len(rows),
             "loaded_partition_counts": dict(Counter(row["split"] for row in rows)),
             "test_image_bytes_read": args.study == "ten_breed",
+            "allow_duplicate_images": args.allow_duplicate_images,
+            "duplicate_image_groups": duplicate_groups(rows),
             "image_root": str(args.images.resolve()),
             "model": model_metadata, "code": source_identity,
             "versions": {"python": platform.python_version(), "torch": torch.__version__,
@@ -483,6 +513,8 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", default="cpu", choices=("cpu", "cuda", "mps", "auto"))
     parser.add_argument("--preprocessing", choices=("common", "native"), default="common")
+    parser.add_argument("--allow-duplicate-images", action="store_true",
+                        help="Explicitly audit ten-breed duplicates while preserving the fixed manifest; also report test metrics excluding fit-image hashes")
     parser.add_argument("--output-root", type=Path, default=REPO / "results/backbone_ablation")
     parser.add_argument("--cache-root", type=Path, default=REPO / "data/features/backbone_ablation")
     args = parser.parse_args()
@@ -490,6 +522,8 @@ def main():
         parser.error("Threads and batch size must be positive; seed must be nonnegative")
     if len(args.models) != len(set(args.models)):
         parser.error("Duplicate model variants are not allowed")
+    if args.allow_duplicate_images and args.study != "ten_breed":
+        parser.error("Duplicate audit opt-in is restricted to the fixed ten-breed reproduction")
     args.requested_device = args.device
     if args.device == "auto":
         args.device = "cuda" if torch.cuda.is_available() else (
@@ -506,7 +540,7 @@ def main():
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
     rows, _, manifest_hash = load_manifest(args.study)
-    rows = verify_inputs(rows, args.images)
+    rows = verify_inputs(rows, args.images, allow_duplicates=args.allow_duplicate_images)
     inputs_hash = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     source_identity = code_identity()
     print(f"Verified {len(rows)} image identities; study={args.study}; models={args.models}", flush=True)
