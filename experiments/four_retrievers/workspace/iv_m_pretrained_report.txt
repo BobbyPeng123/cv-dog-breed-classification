@@ -1,0 +1,26 @@
+PRETRAINED VISUAL FEATURE EXPERIMENT
+Evaluation: validation only
+No test images loaded or evaluated
+Pretraining: ImageNet supervised
+Potential pretraining overlap: requires external audit
+Model SHA256: c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5
+Dataset SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+Classifier layer type: Gemm
+Penultimate tensor: 472
+Embedding dimensions: 1280
+Preprocessing: RGB, short side 256, center crop 224
+Normalization: ImageNet mean/std; embedding L2 norm
+Training: 256; validation: 64
+Preprocessing seconds: 1.793
+ONNX inference seconds: 2.406
+Timings: one run, not a controlled benchmark
+Selected C: 10.0
+Validation accuracy: 0.953125
+Validation macro-F1: 0.951856
+Confusion matrix order: n02099267-flat-coated_retriever | n02099429-curly-coated_retriever | n02099601-golden_retriever | n02099712-Labrador_retriever
+16 0 0 0
+0 16 0 0
+0 0 16 0
+1 0 2 13
+Comparison with earlier methods is exploratory.
+Independent external evaluation still required.

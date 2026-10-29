@@ -1,0 +1,18 @@
+PRETRAINING CLASS OVERLAP AUDIT
+Validation images: 64; test images accessed: 0
+Original model: ImageNet-1K supervised
+Model SHA256: c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5
+Dataset manifest SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+Synset source: https://raw.githubusercontent.com/onnx/models/main/validated/vision/classification/synset.txt
+Synset SHA256: acf75ef0abe89694b19056e0796401068b459c457baa30335f240c7692857355
+Class overlap (zero-based ImageNet index): {'n02099267': 205, 'n02099429': 206, 'n02099601': 207, 'n02099712': 208}
+Original head, four class scores: 62/64 = 0.968750
+Original head, full 1000-class top1: 57/64 = 0.890625
+Frozen embedding SVM: 61/64 = 0.953125
+Original head macro-F1: 0.968182
+Embedding SVM macro-F1: 0.951856
+Head correct, embedding incorrect: 1
+Head incorrect, embedding correct: 0
+Caution: same supervised pretraining classes.
+Possible image-level overlap remains.
+External generalization not established.

@@ -1,0 +1,33 @@
+VALIDATION-ONLY FEATURE ABLATION
+No test images loaded or evaluated.
+Motivation: grayscale HOG discards color information.
+Manifest SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+Train: 256; validation: 64; test untouched: 80
+HOG: grayscale 96x96, 9 orientations, 8x8 cell, 2x2 block
+Color: HSV, 12 histogram bins per channel
+Fusion: independently L2-normalized HOG and color features
+Classifier: LinearSVC
+C candidates: 0.01, 0.1, 1, 10
+Selection: macro-F1, then accuracy, then smaller C
+Class order: n02099267-flat-coated_retriever | n02099429-curly-coated_retriever | n02099601-golden_retriever | n02099712-Labrador_retriever
+HOG extraction, 320 images: 1.818 seconds
+Color extraction, 320 images: 0.334 seconds
+Timings: single-run approximate wall clock only
+HOG: C=10.0, validation accuracy=0.328125, validation macro-F1=0.321083, fit seconds=0.618
+  5 6 4 1
+  3 8 0 5
+  5 4 4 3
+  3 5 4 4
+HSV_histogram: C=10.0, validation accuracy=0.421875, validation macro-F1=0.393996, fit seconds=0.006
+  4 6 2 4
+  8 6 0 2
+  0 0 14 2
+  2 3 8 3
+HOG_plus_HSV: C=1.0, validation accuracy=0.406250, validation macro-F1=0.373214, fit seconds=0.377
+  2 10 2 2
+  6 9 1 0
+  1 0 12 3
+  3 1 9 3
+Exploratory validation comparison after baseline test was viewed.
+No new unbiased test-set performance claim.
+End of report.

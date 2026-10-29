@@ -1,0 +1,11 @@
+Repository: https://huggingface.co/datasets/maurice-fp/stanford-dogs
+Revision: ee102b9a35f00829e65bdad7cda8adcfa185b400
+Partition source: third-party mirror
+Stanford split lists: not independently confirmed
+Seed: 566
+Training images: 256
+Validation images: 64
+Test images: 80
+Skipped entries: 1
+Manifest SHA256: d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde
+Model training: not performed
