@@ -1,0 +1,3 @@
+Figure 1. HOG + linear SVM and pretrained MobileNetV2 features + linear SVM on the same 259-image ten-breed test set. All scores use a 0–1 scale. A later audit of recovered images found one validation/test duplicate; duplicate-filtered results are reported separately.
+
+Evidence: results/hog_svm/metrics.json and results/mobilenet_v2_svm/metrics.json. Accuracy, macro-F1, and confusion matrices were checked against the saved sample-level predictions. Top-3 values are from the archived run metrics; the original prediction CSVs do not contain full rankings. The duplicate was found in recovered mirror images; historical image bytes were not recorded.
