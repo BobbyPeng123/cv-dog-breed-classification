@@ -1,0 +1,54 @@
+{
+  "status": "completed",
+  "started_utc": "2026-10-29T19:00:17.764199+00:00",
+  "completed_utc": "2026-10-29T19:00:49.911123+00:00",
+  "manifest_path": "data/splits.csv",
+  "manifest_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "reference_input_hashes_sha256": "105de240079507236bbd5fdd74612bfdb3b3d25e4a8fb7ad7eb8d1b78632d982",
+  "reference_test_predictions_sha256": "3a2343173d4067b1626cad3ff1ace97dc8255edd337a8477d92624ef40851e40",
+  "input_hashes_sha256": "eea2fe3ae0e6b0ed8cec796fdefbe9b0e4bff5de50a28be16c944160c5853c65",
+  "original_manifest_count": 1724,
+  "feature_input_count": 1723,
+  "excluded_test_images": [
+    {
+      "path": "n02113186-Cardigan/n02113186_1030.jpg",
+      "breed": "Cardigan",
+      "split": "test",
+      "sha256": "be2f6ae4e654e1aebb2a561030ccecbd1bd74bb98075a1ed6f98c4888eb93c49"
+    }
+  ],
+  "test_identity_matches_backbone_comparison": true,
+  "historical_hog_comparison": {
+    "n_samples": 258,
+    "prediction_disagreements": 0,
+    "filtered_historical_metrics": {
+      "n_samples": 258,
+      "accuracy": 0.2054263565891473,
+      "macro_f1": 0.2046736062347772
+    },
+    "historical_top3_available": false
+  },
+  "preprocessing": "Original src/hog.py: skimage.imread; resize to128x128; convert RGB channels to grayscale after resize; HOG9 orientations,16x16 pixels/cell,2x2 cells/block, default L2-Hys; no scaler or added EXIF processing",
+  "feature_dimension": 1764,
+  "features_sha256": "8a176c9b6b451503e671f234febb860581804e65e780a0a50c0c5dcf0264b11b",
+  "feature_cache": "data/features/hog_258",
+  "code": {
+    "git_commit": "9de4975b5e5c2ae66b1aca2b61499c31d12a455f",
+    "runner_sha256": "cb8bd803ae42fd083b363af737b678f6f1b8dcf83f3dd908a8808ea3fb79d8b0",
+    "hog_source_sha256": "75969405d079cea48f357b435a4b1901a5987688954621af012a06c0d79a5a32",
+    "training_source_sha256": "f625396c9d8aeb5381cff241f8c59599b16e279a5e0a818066607a463ab3a906"
+  },
+  "threads": 4,
+  "device": "cpu",
+  "timings_seconds": {
+    "feature_extraction": 4.995815586997196,
+    "total": 32.15402396209538
+  },
+  "warnings": [],
+  "limitations": [
+    "Inputs were recovered from pinned mirrors; historical image byte identity is not proven without archived original hashes.",
+    "This rerun retains the original training and validation partitions and excludes the test hash observed in final-fit images.",
+    "The identical evaluation cohort does not rule out near duplicates or ImageNet pretraining overlap in the pretrained comparisons.",
+    "Top-3 is freshly calculated from saved rerun scores; historical top-3 rankings were unavailable."
+  ]
+}

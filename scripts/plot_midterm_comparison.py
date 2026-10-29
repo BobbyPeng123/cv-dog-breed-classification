@@ -1,12 +1,13 @@
-"""Plot archived ten-breed results without changing any experiment outputs.
+"""Plot ten-breed results on one shared 258-image evaluation set.
 
-Accuracy, macro-F1, and confusion matrices are independently checked against
-the saved predictions. Top-3 values come from archived metrics: the original
-prediction CSVs do not contain the full ranking needed to recompute them.
+Accuracy, macro-F1, top-3, and confusion matrices are checked against scored
+predictions. Test images whose bytes occur in the final training/validation fit
+are excluded consistently; historical experiment outputs are never modified.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -31,36 +32,78 @@ def read_csv(path: Path):
         return list(csv.DictReader(handle))
 
 
-def checked_metrics(name: str, expected):
-    directory = ROOT / "results" / name
+def expected_test_images():
+    """Derive the shared evaluation identities from the audited input hashes."""
+    split_path = ROOT / "data/splits.csv"
+    assert hashlib.sha256(split_path.read_bytes()).hexdigest() == SPLIT_SHA256
+    manifest = read_csv(split_path)
+    reference = ROOT / "results/backbone_ablation/ten_breed/mobilenet_v2-seed100"
+    inputs = read_csv(reference / "input_hashes.csv")
+    metadata = json.loads((reference / "metadata.json").read_text())
+    assert metadata["manifest_sha256"] == SPLIT_SHA256
+    assert len(inputs) == len(manifest) == 1724
+    assert [(row["path"], row["breed"], row["split"]) for row in inputs] == [
+        (row["path"], row["breed"], row["split"]) for row in manifest
+    ]
+    digest = hashlib.sha256(json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    assert digest == metadata["input_identity_sha256"]
+    fitted_hashes = {row["sha256"] for row in inputs if row["split"] in ("train", "val")}
+    expected = [(row["path"], row["breed"]) for row in inputs
+                if row["split"] == "test" and row["sha256"] not in fitted_hashes]
+    assert len(expected) == len(set(expected)) == 258
+    return expected
+
+
+def checked_metrics(directory: Path, metric_key: str, prediction_name: str,
+                    matrix_name: str, expected):
     report = json.loads((directory / "metrics.json").read_text())
-    predictions = read_csv(directory / "test_predictions.csv")
-    assert report["split_sha256"] == SPLIT_SHA256
-    assert report["counts"]["test"] == len(predictions) == len(expected) == 259
+    if "split_sha256" in report:
+        assert report["split_sha256"] == SPLIT_SHA256
+        assert report["counts"]["test"] == 258
+    else:
+        metadata = json.loads((directory / "metadata.json").read_text())
+        assert metadata["manifest_sha256"] == SPLIT_SHA256
+    metrics = report[metric_key]
+    predictions = read_csv(directory / prediction_name)
+    assert metrics["n_samples"] == len(predictions) == len(expected) == 258
     assert [(row["path"], row["actual"]) for row in predictions] == expected
-    actual = [row["actual"] for row in predictions]
-    predicted = [row["predicted"] for row in predictions]
+    actual = np.asarray([row["actual"] for row in predictions])
+    predicted = np.asarray([row["predicted"] for row in predictions])
     classes = report["class_order"]
     assert set(actual) == set(classes)
     assert all((row["correct"].lower() == "true") ==
                (row["actual"] == row["predicted"]) for row in predictions)
+    scores = np.asarray([[float(row[f"score:{label}"]) for label in classes]
+                         for row in predictions])
+    assert scores.shape == (258, len(classes)) and np.isfinite(scores).all()
+    top3 = np.asarray(classes)[np.argsort(-scores, axis=1, kind="stable")[:, :3]]
+    np.testing.assert_array_equal(predicted, top3[:, 0])
+    np.testing.assert_array_equal(
+        np.asarray([[row[f"top{rank}"] for rank in (1, 2, 3)] for row in predictions]), top3,
+    )
+    top3_correct = np.any(top3 == actual[:, None], axis=1)
+    assert all((row["top3_correct"].lower() == "true") == correct
+               for row, correct in zip(predictions, top3_correct))
     np.testing.assert_allclose(
         [accuracy_score(actual, predicted),
-         f1_score(actual, predicted, labels=classes, average="macro", zero_division=0)],
-        [report["test"]["accuracy"], report["test"]["macro_f1"]],
+         f1_score(actual, predicted, labels=classes, average="macro", zero_division=0),
+         float(top3_correct.mean())],
+        [metrics["accuracy"], metrics["macro_f1"], metrics["top3_accuracy"]],
         rtol=0, atol=1e-12,
     )
-    matrix_rows = read_csv(directory / "confusion_matrix.csv")
-    assert [row[""] for row in matrix_rows] == classes
+    matrix_rows = read_csv(directory / matrix_name)
+    label_key = "actual" if "actual" in matrix_rows[0] else ""
+    assert [row[label_key] for row in matrix_rows] == classes
     recorded_matrix = np.array([[int(row[label]) for label in classes] for row in matrix_rows])
     np.testing.assert_array_equal(recorded_matrix, confusion_matrix(actual, predicted, labels=classes))
-    scores = [report["test"][metric] for metric in ("accuracy", "macro_f1", "top3_accuracy")]
-    assert all(0 <= value <= 1 for value in scores)
-    return scores
+    plotted = [metrics[metric] for metric in ("accuracy", "macro_f1", "top3_accuracy")]
+    assert all(0 <= value <= 1 for value in plotted)
+    return plotted
 
 
 def plot_backbone_ablation():
     results = ROOT / "results/backbone_ablation"
+    expected = expected_test_images()
     summary = [row for row in read_csv(results / "summary.csv") if row["study"] == "ten_breed"]
     assert len(summary) == 6
     assert len({row["input_identity_sha256"] for row in summary}) == 1
@@ -70,6 +113,7 @@ def plot_backbone_ablation():
         predictions = read_csv(results / "ten_breed" / row["variant"] /
                                "test_without_fit_duplicates_predictions.csv")
         assert len(predictions) == 258
+        assert [(item["path"], item["actual"]) for item in predictions] == expected
         accuracy = accuracy_score([item["actual"] for item in predictions],
                                   [item["predicted"] for item in predictions])
         np.testing.assert_allclose(accuracy, float(row["test_without_fit_duplicates_accuracy"]),
@@ -130,11 +174,18 @@ def plot_backbone_ablation():
 
 
 def main():
-    split_path = ROOT / "data/splits.csv"
-    assert hashlib.sha256(split_path.read_bytes()).hexdigest() == SPLIT_SHA256
-    expected = [(row["path"], row["breed"]) for row in read_csv(split_path) if row["split"] == "test"]
-    hog = checked_metrics("hog_svm", expected)
-    mobilenet = checked_metrics("mobilenet_v2_svm", expected)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only-baseline", action="store_true",
+                        help="Regenerate Figure 1 only; preserve the existing 258-image Figure 2 files")
+    args = parser.parse_args()
+    expected = expected_test_images()
+    hog = checked_metrics(ROOT / "results/hog_svm_258", "test", "test_predictions.csv",
+                          "confusion_matrix.csv", expected)
+    mobilenet = checked_metrics(
+        ROOT / "results/backbone_ablation/ten_breed/mobilenet_v2-seed100",
+        "test_without_fit_duplicates", "test_without_fit_duplicates_predictions.csv",
+        "test_without_fit_duplicates_confusion_matrix.csv", expected,
+    )
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
@@ -151,7 +202,7 @@ def main():
     axis.set_ylim(0, 1.08)
     axis.set_yticks(np.arange(0, 1.01, 0.2))
     axis.set_ylabel("Score (0–1)")
-    axis.set_title("Ten-breed classification: same test images (n = 259)", fontsize=11, pad=13)
+    axis.set_title("Ten-breed classification: same test images (n = 258)", fontsize=11, pad=13)
     axis.grid(axis="y", alpha=0.22, linewidth=0.7)
     axis.set_axisbelow(True)
     figure.legend(loc="lower center", bbox_to_anchor=(0.5, 0.01), ncol=2, frameon=False, fontsize=9)
@@ -163,20 +214,21 @@ def main():
 
     caption = (
         "Figure 1. HOG + linear SVM and pretrained MobileNetV2 features + linear SVM "
-        "on the same 259-image ten-breed test set. All scores use a 0–1 scale. "
-        "A later audit of recovered images found one validation/test duplicate; "
-        "duplicate-filtered results are reported separately.\n\n"
-        "Evidence: results/hog_svm/metrics.json and results/mobilenet_v2_svm/metrics.json. "
-        "Accuracy, macro-F1, and confusion matrices were checked against the saved "
-        "sample-level predictions. Top-3 values are from the archived run metrics; "
-        "the original prediction CSVs do not contain full rankings. The duplicate "
-        "was found in recovered mirror images; historical image bytes were not recorded.\n"
+        "on the same 258-image ten-breed test set. All scores use a 0–1 scale.\n\n"
+        "Evidence: results/hog_svm_258/metrics.json and "
+        "results/backbone_ablation/ten_breed/mobilenet_v2-seed100/metrics.json "
+        "(test_without_fit_duplicates). Both methods use the same image identities "
+        "after excluding a recovered test image with bytes also present in validation. "
+        "Accuracy, macro-F1, top-3, and confusion matrices were independently checked "
+        "against saved scores and sample-level predictions. HOG was rerun to provide "
+        "complete rankings for the 258-image evaluation.\n"
     )
     OUTPUT.with_suffix(".txt").write_text(caption, encoding="utf-8")
     print(json.dumps({"test_images": len(expected), "hog_scores": hog,
                       "mobilenet_scores": mobilenet,
                       "png": str(OUTPUT.with_suffix('.png'))}, indent=2))
-    plot_backbone_ablation()
+    if not args.only_baseline:
+        plot_backbone_ablation()
 
 
 if __name__ == "__main__":

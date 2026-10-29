@@ -9,6 +9,7 @@ The project focuses on comparing different image classification approaches and d
 ## Small corrections to the ten-breed dataset paragraph
 
 - Replace “These ten breeds contain dogs that are very similar, such as Siberian Husky and Malamute, and also include dogs that look completely different, such as Labrador Retriever and Chihuahua.” with “Some of these breeds look very similar, such as Siberian Husky and Malamute, while others look quite different, such as Labrador Retriever and Chihuahua.”
+- Replace the split-count sentence with “We used a fixed split of approximately 70% for training and 15% each for validation and testing. After excluding one test image that duplicated a validation image, we used 1206 training images, 259 validation images, and 258 test images for the reported comparisons.”
 - Replace “We also used a random seed 100 to make sure every member of the group can work on the same split.” with “We also used a random seed of 100 and shared the saved split file so that every member of the group can work on the same split.”
 
 ## Under Four-Retriever Classification Experiment
@@ -19,22 +20,22 @@ This experiment uses 400 images from four retriever breeds: Flat-Coated Retrieve
 
 The second approach uses features extracted from pretrained models and a linear SVM classifier. We tested MobileNetV2, ResNet18, and EfficientNet-B0. Their weights are kept fixed, and the extracted features are standardized before training the classifier. For both the HOG baseline and the pretrained-feature approach, we selected the SVM parameter C using the validation set, then trained the final classifier on the training and validation images together.
 
-We first compared HOG and MobileNetV2 on the same 259 test images. The results are shown below.
+We first compared HOG and MobileNetV2 on the same 258 test images. The results are shown below.
 
 | Approach | Accuracy | Macro-F1 | Top-3 accuracy |
 | --- | ---: | ---: | ---: |
-| HOG + linear SVM | 20.85% | 0.2078 | 45.95% |
-| MobileNetV2 features + linear SVM | 88.42% | 0.8819 | 98.46% |
+| HOG + linear SVM | 20.54% | 0.2047 | 45.74% |
+| MobileNetV2 features + linear SVM | 88.37% | 0.8803 | 98.45% |
 
 MobileNetV2 features performed better than HOG features on this split. However, visually similar breeds still caused errors, including Cardigan and Pembroke, and Malamute and Siberian Husky.
 
 ![Ten-breed HOG and MobileNetV2 comparison](figures/ten_breed_hog_mobilenet_comparison.png)
 
-*Figure 1. HOG and MobileNetV2 results on the same 259 test images. All scores use a 0–1 scale. A later audit of recovered images found one validation/test duplicate; results excluding this image are reported below.*
+*Figure 1. HOG and MobileNetV2 results on the same 258 test images. All scores use a 0–1 scale.*
 
 ## Continue with the additional experiments
 
-We then compared the three pretrained models using the same preprocessing and classifier settings. A randomly initialized, frozen ResNet18 was included as a control, using three random seeds. Only the SVM classifiers were trained. During the rerun, we found that one validation image and one test image had identical bytes in the recovered dataset. The following results exclude that test image and use the remaining 258 test images.
+We then compared the three pretrained models using the same preprocessing and classifier settings on the same 258 test images. A randomly initialized, frozen ResNet18 was included as a control, using three random seeds. Only the SVM classifiers were trained.
 
 | Features + linear SVM | Accuracy | Macro-F1 |
 | --- | ---: | ---: |
@@ -47,13 +48,13 @@ EfficientNet-B0 also achieved the highest validation accuracy (93.82%) among the
 
 ![Ten-breed frozen-backbone comparison](figures/ten_breed_backbone_ablation.png)
 
-*Figure 2. Frozen-feature accuracy on 258 test images after excluding the recovered test image that duplicated a validation image. The random ResNet18 bar shows the mean and sample standard deviation across three initialization seeds, not a confidence interval.*
+*Figure 2. Frozen-feature accuracy on the same 258 test images. The random ResNet18 bar shows the mean and sample standard deviation across three initialization seeds, not a confidence interval.*
 
 These experiments evaluate image-based classification and do not establish a dog's genetic ancestry or temperament. Possible overlap with ImageNet pretraining images has not been fully checked.
 
 ## Evidence for the additions (not part of the report text)
 
-- [Original ten-breed HOG metrics](../results/hog_svm/metrics.json) and [MobileNetV2 metrics](../results/mobilenet_v2_svm/metrics.json).
+- [Recomputed 258-image HOG metrics](../results/hog_svm_258/metrics.json) and [MobileNetV2 metrics](../results/backbone_ablation/ten_breed/mobilenet_v2-seed100/metrics.json), using its `test_without_fit_duplicates` field. The HOG rerun matches all 258 retained archived top-1 predictions and additionally saves rankings to verify top-3 accuracy.
 - [Original four-retriever experiment](../experiments/four_retrievers/README.md). Its 95.31% MobileNet result uses the original ONNX pipeline; it is not the new Torchvision reference.
 - [Backbone ablation summary](../results/backbone_ablation/summary.csv) and [duplicate audit](../results/backbone_ablation/duplicate_image_audit.json).
 - [Complete ablation methods and limitations](backbone-ablation.md). The two study subsets share source images and are not independent external evaluations. Original ten-breed image hashes were not recorded; the exact-byte duplicate was verified in the recovered mirror inputs.
