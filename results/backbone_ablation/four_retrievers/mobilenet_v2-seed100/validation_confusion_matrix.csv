@@ -1,0 +1,5 @@
+actual,n02099267-flat-coated_retriever,n02099429-curly-coated_retriever,n02099601-golden_retriever,n02099712-Labrador_retriever
+n02099267-flat-coated_retriever,16,0,0,0
+n02099429-curly-coated_retriever,0,16,0,0
+n02099601-golden_retriever,0,0,16,0
+n02099712-Labrador_retriever,2,1,2,11

@@ -1,0 +1,10 @@
+{
+  "source_repository": "ksaml/Stanford_dogs",
+  "source_revision": "ba7ca26018707ce23888317f1e312a02882307e2",
+  "manifest_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "recovered_exact_manifest_identities": 144,
+  "overlap_hashes_compared": 200,
+  "overlap_hashes_identical": 200,
+  "overlap_hash_mismatches": [],
+  "note": "Both sources are third-party mirrors. The historical ten-breed run has no original image hashes; exact identity to its bytes cannot be established."
+}

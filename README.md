@@ -2,7 +2,7 @@
 
 Team workspace for a computer vision project comparing **HOG + linear SVM** with **pretrained visual features + a lightweight classifier**, with particular attention to visually similar dog breeds.
 
-**Current status: planning and report drafting.** This repository starts from the team's midterm report draft. Dataset preparation, model implementation, training, and experimental results have not yet been verified here. Bracketed fields are tentative placeholders, not findings.
+**Current status: experiments and report drafting.** The repository contains the team's [ten-breed comparison](docs/ten-breed-comparison.md), separate [four-retriever experiments](experiments/four_retrievers/README.md), and a [frozen-backbone/pretraining ablation](docs/backbone-ablation.md). These studies use different evaluation protocols; read their evidence and limitations before comparing numbers. Bracketed fields in the midterm draft remain tentative placeholders, not findings.
 
 ## Start here
 
@@ -12,18 +12,19 @@ Team workspace for a computer vision project comparing **HOG + linear SVM** with
 - [Discussion notes](docs/discussions.md) — availability, agenda, and decisions.
 - [References](docs/references.md) — citations to verify and the original proposal to attach.
 - [Contribution guide](CONTRIBUTING.md) — browser edits and Git workflow.
+- [Backbone ablation](docs/backbone-ablation.md) — MobileNetV2, ResNet18, EfficientNet-B0, and random frozen controls, including the discovered duplicate-image audit.
 
 **To teammates:** Here is a starting structure. Bracketed fields are tentative and may be answered, changed, removed, or deferred. Please propose a time, with your time zone, for the next content discussion in an issue or in [discussion notes](docs/discussions.md).
 
-## Planned comparison
+## Comparison status
 
 | Item | Plan | Status |
 | --- | --- | --- |
-| Dataset | Stanford Dogs; select a manageable breed subset | To confirm |
-| Baseline | HOG descriptors + linear SVM | Planned |
-| Comparison | Pretrained visual features + lightweight classifier | Planned |
+| Dataset | Separate fixed Stanford Dogs ten-breed and four-retriever subsets | Manifests and evidence available |
+| Baseline | HOG descriptors + linear SVM | Results available in the study guides |
+| Comparison | Frozen pretrained features + linear SVM; backbone and random-feature controls | Results available in the study guides |
 | Optional extension | Partial fine-tuning, if time and compute allow | Undecided |
-| Evaluation | Accuracy, macro-F1, top-3 accuracy, confusion matrices | Planned |
+| Evaluation | Accuracy, macro-F1, top-3 accuracy, confusion matrices | Study-specific evidence available; distinguish test from validation |
 
 Use the same selected breeds and saved train/validation/test partitions for both methods. Record preprocessing and model settings in `configs/` and link every reported result to its supporting files. Image-based predictions do not establish genetic ancestry or an individual dog's temperament.
 
@@ -46,7 +47,7 @@ After accepting a collaborator invitation, open a file on GitHub, choose **Edit*
 
 Start by filling in your row in `TEAM.md` and claiming a task in `docs/work-plan.md` through a pull request. Use Issues for questions and task tracking; include a link to the relevant report section or evidence.
 
-There is no runnable training pipeline or dependency specification yet. Add setup instructions and dependencies alongside the first implementation.
+For runnable commands and dependencies, see the [ten-breed reproduction guide](docs/ten-breed-comparison.md), [four-retriever reproduction guide](experiments/four_retrievers/README.md), and [backbone ablation guide](docs/backbone-ablation.md). The shared midterm report still needs the team's reviewed findings and member information.
 
 ## Evidence and shared files
 

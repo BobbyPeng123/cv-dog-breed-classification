@@ -1,0 +1,11 @@
+actual,Cardigan,Chihuahua,German_shepherd,Labrador_retriever,Pembroke,Siberian_husky,beagle,golden_retriever,malamute,pug
+Cardigan,2,1,2,1,5,4,3,3,1,2
+Chihuahua,0,1,1,1,2,7,4,4,1,1
+German_shepherd,0,0,7,3,1,1,2,2,2,5
+Labrador_retriever,4,2,2,1,1,2,1,4,3,5
+Pembroke,1,0,1,1,4,5,4,7,2,2
+Siberian_husky,3,2,2,1,2,9,4,3,2,1
+beagle,2,3,3,1,6,3,9,0,0,3
+golden_retriever,0,1,1,1,2,0,2,13,0,2
+malamute,1,1,4,2,0,9,2,1,5,2
+pug,2,2,1,2,5,5,2,3,2,6
