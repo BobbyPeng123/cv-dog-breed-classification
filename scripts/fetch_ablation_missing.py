@@ -126,7 +126,7 @@ def main() -> None:
                 print(f"Fallback image recovery: {index}/{len(missing)}", flush=True)
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "alternate_data_provenance.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(results[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(results[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(results)
     report = {

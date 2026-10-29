@@ -1,7 +1,7 @@
 {
   "complete": true,
   "scope": "Input identity and byte integrity; no model training or evaluation",
-  "verified_utc": "2026-10-29T17:56:38.958805+00:00",
+  "verified_utc": "2026-10-29T18:00:15.726807+00:00",
   "manifest_sha256": {
     "ten_breed": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
     "four_retrievers": "d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde"
@@ -9,7 +9,7 @@
   "provenance_sha256": {
     "data_provenance.csv": "84e88e357a78f85bd8eed695f2b8c826c0f8b46ff55cdc3574cae307e61d8c5a",
     "data_provenance.json": "8be3dcd5218e2c95c5ea2a524877e672aa2f3659091c79d2b258009aa1bdbf0f",
-    "alternate_data_provenance.csv": "22cf88e1106b27eb9d5a2cd07c4303ba973a4422c0dd77a359f293d3a46fb208",
+    "alternate_data_provenance.csv": "7a182df49f940a81be816fe9c115f913915fa6896b272e0033423c159f968022",
     "alternate_data_provenance.json": "e2b30bdb7b0a26d3c76c72c49a441601998806a84f53e8a83eb0d32cd1a31f8c"
   },
   "verified_counts": {
