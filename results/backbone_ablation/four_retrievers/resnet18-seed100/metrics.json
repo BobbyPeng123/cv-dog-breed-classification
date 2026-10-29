@@ -1,0 +1,21 @@
+{
+  "study": "four_retrievers",
+  "variant": "resnet18-seed100",
+  "selected_c": 10.0,
+  "selection": "highest validation macro-F1, then accuracy, then lower C",
+  "final_fit": "train only",
+  "evaluation_split": "validation",
+  "class_order": [
+    "n02099267-flat-coated_retriever",
+    "n02099429-curly-coated_retriever",
+    "n02099601-golden_retriever",
+    "n02099712-Labrador_retriever"
+  ],
+  "validation": {
+    "n_samples": 64,
+    "accuracy": 0.953125,
+    "macro_f1": 0.9518562911057841,
+    "top3_accuracy": 1.0
+  },
+  "test": null
+}

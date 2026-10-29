@@ -1,0 +1,90 @@
+{
+  "status": "completed",
+  "study": "four_retrievers",
+  "variant": "resnet18_random-seed101",
+  "started_utc": "2026-10-29T17:50:43.753905+00:00",
+  "completed_utc": "2026-10-29T17:50:47.838314+00:00",
+  "manifest_path": "experiments/four_retrievers/workspace/iv_m_candidate_split_400.csv",
+  "manifest_sha256": "d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde",
+  "input_identity_sha256": "2f297b3cb1fe0210f79fc018757c9a6d7d9745d4698c35dc631509d6366d09a7",
+  "input_count": 320,
+  "loaded_partition_counts": {
+    "train": 256,
+    "val": 64
+  },
+  "test_image_bytes_read": false,
+  "image_root": "/home/wisc-rt2-trimanual/cv-dog-breed-classification/data/raw/backbone_ablation/four_retrievers",
+  "model": {
+    "name": "resnet18_random",
+    "architecture": "resnet18",
+    "weights": null,
+    "weights_url": null,
+    "weights_file_sha256": null,
+    "full_model_state_sha256": "1ac6558da3159c72efbfb2bb83fd73312e7ebbffb42a758e56b5c0d5773f780d",
+    "initialization_seed": 101,
+    "frozen": true,
+    "trained_from_scratch": false,
+    "feature_layer": "global average pooling output before classifier",
+    "feature_dimension": 512,
+    "full_model_parameter_count": 11689512,
+    "extractor_parameter_count": 11176512,
+    "preprocessing_mode": "common",
+    "preprocessing_preset": "MobileNet_V2_Weights.IMAGENET1K_V2",
+    "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "image_decode": "PIL EXIF transpose, RGB; exact decoded bytes hash-checked",
+    "native_preset_override": true
+  },
+  "code": {
+    "git_commit": "61e0bd963e147bf642b9fd16f3c1607090418cc0",
+    "git_status_porcelain": "?? results/backbone_ablation/\n?? scripts/",
+    "runner_sha256": "fb697efc531e3708d4c2ae602eb11973e78ca077613cfd2ba9fd13fd8d1c1434"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.2.2+cpu",
+    "torchvision": "0.17.2+cpu",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "requested_device": "cpu",
+  "device": "cpu",
+  "device_name": "x86_64",
+  "torch_threads": 4,
+  "batch_size": 16,
+  "classifier": {
+    "type": "LinearSVC",
+    "normalization": "L2 Normalizer",
+    "c_candidates": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "seed": 42,
+    "tol": 0.001,
+    "max_iter": 5000,
+    "dual": "auto"
+  },
+  "cache": {
+    "directory": "/home/wisc-rt2-trimanual/cv-dog-breed-classification/data/features/backbone_ablation/four_retrievers/resnet18_random-seed101",
+    "features_sha256": "fef554ac2e25caffcd94653d7fc4a627ece105e9a912d262455d5d303b93fac1"
+  },
+  "timings_seconds": {
+    "feature_extraction": 3.7949980560224503,
+    "final_classifier_fit": null,
+    "total": 4.0862001879140735
+  },
+  "warnings": [],
+  "limitations": [
+    "Stanford Dogs is derived from ImageNet; pretrained evaluation is not established to be image-disjoint from pretraining.",
+    "These frozen-backbone experiments do not train or fine-tune CNN weights.",
+    "Validation selects C; selected validation performance is not an unbiased test estimate.",
+    "Extraction timing includes decoding and hashing and is not a controlled speed benchmark.",
+    "Backbone dimensions, capacities, and pretraining recipes differ; the comparison does not isolate architecture alone.",
+    "All backbones use MobileNetV2 V2 resize232/bilinear/crop224/ImageNet normalization; this overrides ResNet18 and EfficientNet-B0 native presets.",
+    "Test image bytes were not checked, hashed, decoded, or evaluated; test remains untouched by this runner.",
+    "This torchvision baseline differs from the historical ONNX checkpoint and resize256 preprocessing; compare new backbones to the new torchvision MobileNetV2 anchor.",
+    "Random control is frozen randomly initialized features, not a trained-from-scratch network. Variation across initialization seeds is not full dataset uncertainty."
+  ]
+}

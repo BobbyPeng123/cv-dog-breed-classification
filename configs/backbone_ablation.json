@@ -1,0 +1,58 @@
+{
+  "status": "fixed before new model evaluation",
+  "base_commit": "c1fd5d1",
+  "models": [
+    "mobilenet_v2_imagenet1k_v2",
+    "resnet18_imagenet1k_v1",
+    "efficientnet_b0_imagenet1k_v1",
+    "resnet18_random_frozen"
+  ],
+  "pretrained_seed": 100,
+  "random_initialization_seeds": [
+    100,
+    101,
+    102
+  ],
+  "common_transform": "EXIF transpose; RGB; shorter side 232 bilinear; center crop 224; ImageNet mean/std",
+  "feature_extractor": "frozen eval mode, global-average-pooled penultimate embeddings",
+  "ten_breed": {
+    "manifest": "data/splits.csv",
+    "manifest_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+    "classifier": "StandardScaler + LinearSVC",
+    "c_candidates": [
+      0.001,
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "selection": "validation macro-F1, validation accuracy, lower C",
+    "final_fit": "train + validation",
+    "evaluation": "test; fixed comparison only, never select architecture by test"
+  },
+  "four_retrievers": {
+    "manifest": "experiments/four_retrievers/workspace/iv_m_candidate_split_400.csv",
+    "manifest_sha256": "d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde",
+    "classifier": "L2 Normalizer + LinearSVC",
+    "c_candidates": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "selection": "validation macro-F1, validation accuracy, lower C",
+    "final_fit": "training only",
+    "evaluation": "validation exploratory; test images not read by runner"
+  },
+  "interpretation": [
+    "Random frozen features are not end-to-end scratch training.",
+    "Common preprocessing controls crop/interpolation, but pretrained architecture, recipe, feature dimensionality differ.",
+    "Four-retriever torchvision MobileNet is a new reference, not exact reproduction of ONNX weights and resize rounding.",
+    "Shared source image identities exist across studies; each classifier must be independent.",
+    "ImageNet dog-class overlap is established; image-level pretraining overlap unresolved."
+  ],
+  "followup_priority": [
+    "Frozen-feature learning curves on validation only using stratified subsets.",
+    "Matched-budget ResNet18 partial fine-tuning vs scratch only after frozen controls."
+  ]
+}

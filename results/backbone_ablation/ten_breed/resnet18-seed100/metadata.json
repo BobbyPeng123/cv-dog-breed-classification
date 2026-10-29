@@ -1,0 +1,111 @@
+{
+  "status": "completed",
+  "study": "ten_breed",
+  "variant": "resnet18-seed100",
+  "started_utc": "2026-10-29T17:53:38.906392+00:00",
+  "completed_utc": "2026-10-29T17:54:49.357946+00:00",
+  "manifest_path": "data/splits.csv",
+  "manifest_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "input_identity_sha256": "a6e99760f8b8a894cae61d384e232f07ead032e04230acf212211552af03d0ab",
+  "input_count": 1724,
+  "loaded_partition_counts": {
+    "train": 1206,
+    "val": 259,
+    "test": 259
+  },
+  "test_image_bytes_read": true,
+  "allow_duplicate_images": true,
+  "duplicate_image_groups": [
+    {
+      "sha256": "be2f6ae4e654e1aebb2a561030ccecbd1bd74bb98075a1ed6f98c4888eb93c49",
+      "rows": [
+        {
+          "path": "n02113186-Cardigan/n02113186_11400.jpg",
+          "breed": "Cardigan",
+          "split": "val",
+          "sha256": "be2f6ae4e654e1aebb2a561030ccecbd1bd74bb98075a1ed6f98c4888eb93c49"
+        },
+        {
+          "path": "n02113186-Cardigan/n02113186_1030.jpg",
+          "breed": "Cardigan",
+          "split": "test",
+          "sha256": "be2f6ae4e654e1aebb2a561030ccecbd1bd74bb98075a1ed6f98c4888eb93c49"
+        }
+      ]
+    }
+  ],
+  "image_root": "/home/wisc-rt2-trimanual/cv-dog-breed-classification/data/raw/backbone_ablation/ten_breed",
+  "model": {
+    "name": "resnet18",
+    "architecture": "resnet18",
+    "weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "weights_file_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "full_model_state_sha256": "4b0080313e61ec91eec8b2b4d886c405b17981ba3cbfffafdfcbf76683b4ec6b",
+    "initialization_seed": 100,
+    "frozen": true,
+    "trained_from_scratch": false,
+    "feature_layer": "global average pooling output before classifier",
+    "feature_dimension": 512,
+    "full_model_parameter_count": 11689512,
+    "extractor_parameter_count": 11176512,
+    "preprocessing_mode": "common",
+    "preprocessing_preset": "MobileNet_V2_Weights.IMAGENET1K_V2",
+    "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+    "image_decode": "PIL EXIF transpose, RGB; exact decoded bytes hash-checked",
+    "native_preset_override": true
+  },
+  "code": {
+    "git_commit": "4ff8b95b1b7a892aa32f9f0144ba3a090783fdb6",
+    "git_status_porcelain": "?? results/backbone_ablation/\n?? scripts/",
+    "runner_sha256": "76f0c993a33255d8872955c34bec99095f8dec36a93b039e020978c8c62ebc08"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.2.2+cpu",
+    "torchvision": "0.17.2+cpu",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.9.1",
+    "pillow": "12.3.0"
+  },
+  "requested_device": "cpu",
+  "device": "cpu",
+  "device_name": "x86_64",
+  "torch_threads": 4,
+  "batch_size": 16,
+  "classifier": {
+    "type": "LinearSVC",
+    "normalization": "StandardScaler",
+    "c_candidates": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "seed": 100,
+    "tol": 0.0001,
+    "max_iter": 10000,
+    "dual": "auto"
+  },
+  "cache": {
+    "directory": "/home/wisc-rt2-trimanual/cv-dog-breed-classification/data/features/backbone_ablation/ten_breed/resnet18-seed100",
+    "features_sha256": "f0858141175e0da36e2ab317c776c899e613f41e010c23d93e71dd7146e583fd"
+  },
+  "timings_seconds": {
+    "feature_extraction": 19.972595426952466,
+    "final_classifier_fit": 0.4690824330318719,
+    "total": 70.45184891694225
+  },
+  "warnings": [],
+  "limitations": [
+    "Stanford Dogs is derived from ImageNet; pretrained evaluation is not established to be image-disjoint from pretraining.",
+    "These frozen-backbone experiments do not train or fine-tune CNN weights.",
+    "Validation selects C; selected validation performance is not an unbiased test estimate.",
+    "Extraction timing includes decoding and hashing and is not a controlled speed benchmark.",
+    "Backbone dimensions, capacities, and pretraining recipes differ; the comparison does not isolate architecture alone.",
+    "All backbones use MobileNetV2 V2 resize232/bilinear/crop224/ImageNet normalization; this overrides ResNet18 and EfficientNet-B0 native presets.",
+    "Existing test results were visible before this extension. Keep the candidate list fixed; do not select backbones or settings by these new test outcomes.",
+    "The fixed manifest contains identical image bytes across validation and test. The original test score includes a fit/evaluation duplicate; test_without_fit_duplicates excludes test hashes seen during the final train+validation fit. This is exact-byte sensitivity analysis, not a proof of freedom from near-duplicate or pretraining overlap."
+  ]
+}

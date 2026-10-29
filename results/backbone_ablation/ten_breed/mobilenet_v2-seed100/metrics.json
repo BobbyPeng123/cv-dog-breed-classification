@@ -1,0 +1,38 @@
+{
+  "study": "ten_breed",
+  "variant": "mobilenet_v2-seed100",
+  "selected_c": 0.001,
+  "selection": "highest validation macro-F1, then accuracy, then lower C",
+  "final_fit": "train + validation",
+  "evaluation_split": "test",
+  "class_order": [
+    "Cardigan",
+    "Chihuahua",
+    "German_shepherd",
+    "Labrador_retriever",
+    "Pembroke",
+    "Siberian_husky",
+    "beagle",
+    "golden_retriever",
+    "malamute",
+    "pug"
+  ],
+  "validation": {
+    "n_samples": 259,
+    "accuracy": 0.8803088803088803,
+    "macro_f1": 0.8795097340484646,
+    "top3_accuracy": 0.9922779922779923
+  },
+  "test": {
+    "n_samples": 259,
+    "accuracy": 0.8841698841698842,
+    "macro_f1": 0.8819349629443908,
+    "top3_accuracy": 0.9845559845559846
+  },
+  "test_without_fit_duplicates": {
+    "n_samples": 258,
+    "accuracy": 0.8837209302325582,
+    "macro_f1": 0.8802682962777242,
+    "top3_accuracy": 0.9844961240310077
+  }
+}

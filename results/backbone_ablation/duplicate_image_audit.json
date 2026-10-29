@@ -1,0 +1,22 @@
+{
+  "study": "ten_breed",
+  "manifest_rows": 1724,
+  "unique_image_hashes": 1723,
+  "duplicate_groups": [
+    {
+      "sha256": "be2f6ae4e654e1aebb2a561030ccecbd1bd74bb98075a1ed6f98c4888eb93c49",
+      "rows": [
+        {
+          "path": "n02113186-Cardigan/n02113186_11400.jpg",
+          "breed": "Cardigan",
+          "split": "val"
+        },
+        {
+          "path": "n02113186-Cardigan/n02113186_1030.jpg",
+          "breed": "Cardigan",
+          "split": "test"
+        }
+      ]
+    }
+  ]
+}

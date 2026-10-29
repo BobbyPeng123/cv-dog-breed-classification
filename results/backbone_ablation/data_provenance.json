@@ -1,0 +1,31 @@
+{
+  "source_repository": "maurice-fp/stanford-dogs",
+  "source_revision": "ee102b9a35f00829e65bdad7cda8adcfa185b400",
+  "started_utc": "2026-10-29T17:47:42.032017+00:00",
+  "requested_dataset": "both",
+  "network_workers": 4,
+  "manifest_sha256": {
+    "ten_breed": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+    "four_retrievers": "d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde"
+  },
+  "caveats": [
+    "Ten-breed manifest contains no original image hashes. Unique breed+filename mapping and pinned mirror hashes verify mirror identity, not byte identity with the archived ten-breed experiment.",
+    "Four-retriever train/validation images are verified against their archived SHA256 hashes. Four-retriever test-only images are not requested.",
+    "The studies share image filenames across different partitions. Ten-breed downloads can include files designated four-retriever test; no four-retriever test evaluation is performed here.",
+    "The third-party mirror has not been independently reconciled with the official Stanford image archive or split lists."
+  ],
+  "complete": false,
+  "requested_manifest_rows": 2044,
+  "unique_source_files": 1740,
+  "counts_by_dataset_and_status": {
+    "four_retrievers": {
+      "downloaded": 320
+    },
+    "ten_breed": {
+      "downloaded": 1580,
+      "failed": 144
+    }
+  },
+  "updated_utc": "2026-10-29T17:49:50.655030+00:00",
+  "finished_utc": "2026-10-29T17:49:50.646661+00:00"
+}

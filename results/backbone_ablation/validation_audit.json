@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "studies": {
+    "ten_breed": {
+      "expected_variants": [
+        "mobilenet_v2-seed100",
+        "resnet18-seed100",
+        "efficientnet_b0-seed100",
+        "resnet18_random-seed100",
+        "resnet18_random-seed101",
+        "resnet18_random-seed102"
+      ],
+      "verified_variants": 6,
+      "manifest_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+      "evaluation_split": "test",
+      "input_identity_sha256": "a6e99760f8b8a894cae61d384e232f07ead032e04230acf212211552af03d0ab",
+      "test_paths_excluded_as_fit_duplicates": [
+        "n02113186-Cardigan/n02113186_1030.jpg"
+      ],
+      "checks": [
+        "complete status",
+        "pinned manifest",
+        "input identities and declared hashes",
+        "no four-retriever test inputs or outputs",
+        "fixed common preprocessing",
+        "validation C selection",
+        "exact prediction identities/order/labels",
+        "score-derived prediction and top3",
+        "recomputed accuracy/macro-F1/top3",
+        "recomputed confusion matrices",
+        "paired sample identity"
+      ]
+    },
+    "four_retrievers": {
+      "expected_variants": [
+        "mobilenet_v2-seed100",
+        "resnet18-seed100",
+        "efficientnet_b0-seed100",
+        "resnet18_random-seed100",
+        "resnet18_random-seed101",
+        "resnet18_random-seed102"
+      ],
+      "verified_variants": 6,
+      "manifest_sha256": "d3893d4be1664e40929a0eef5dfcfa149e87b9a8c3acf2b042356bdb50e4bdde",
+      "evaluation_split": "validation",
+      "input_identity_sha256": "2f297b3cb1fe0210f79fc018757c9a6d7d9745d4698c35dc631509d6366d09a7",
+      "test_paths_excluded_as_fit_duplicates": [],
+      "checks": [
+        "complete status",
+        "pinned manifest",
+        "input identities and declared hashes",
+        "no four-retriever test inputs or outputs",
+        "fixed common preprocessing",
+        "validation C selection",
+        "exact prediction identities/order/labels",
+        "score-derived prediction and top3",
+        "recomputed accuracy/macro-F1/top3",
+        "recomputed confusion matrices",
+        "paired sample identity"
+      ]
+    }
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 100,
+    "method": "paired sample bootstrap, percentile 95% interval, conditional on fixed fitted models"
+  },
+  "statistical_caveats": [
+    "All paired comparisons are exploratory and unadjusted for multiplicity; original and duplicate-filtered test comparisons are dependent.",
+    "The original ten-breed test contains image bytes also present in train/validation; secondary test metrics exclude all such test identities without retraining or model selection.",
+    "Four-retriever scores and comparisons use model-selection validation data.",
+    "Random-seed mean +/- sample SD is not a confidence interval.",
+    "This audit checks committed input hash records without reading image bytes or feature caches."
+  ],
+  "script_sha256": "a2ec726f3e44aa6bc6f91cba4934fdcab951025ee08e6b7c0a444e618718e6a7"
+}
