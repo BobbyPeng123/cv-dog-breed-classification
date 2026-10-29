@@ -1,0 +1,43 @@
+{
+  "method": "MobileNetV2 IMAGENET1K_V2 embeddings + StandardScaler + LinearSVC",
+  "split_sha256": "3caa3a3bd1a2ef7463d2ae45e5401d1be1f30510b2060c9ed98fb18eeadbfd8a",
+  "seed": 100,
+  "counts": {
+    "train": 1206,
+    "val": 259,
+    "test": 259
+  },
+  "feature_dimension": 1280,
+  "c_candidates": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "selection": "highest validation macro-F1, then accuracy, then lower C",
+  "selected_c": 0.001,
+  "final_fit": "train + validation",
+  "test": {
+    "accuracy": 0.8841698841698842,
+    "macro_f1": 0.8819349629443908,
+    "top3_accuracy": 0.9845559845559846
+  },
+  "class_order": [
+    "Cardigan",
+    "Chihuahua",
+    "German_shepherd",
+    "Labrador_retriever",
+    "Pembroke",
+    "Siberian_husky",
+    "beagle",
+    "golden_retriever",
+    "malamute",
+    "pug"
+  ],
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1"
+  }
+}

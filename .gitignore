@@ -63,3 +63,7 @@ Thumbs.db
 /Images/
 /annotations/
 /Annotation/
+
+# Locally generated error-analysis views
+results/hog_svm/error_analysis/errors.html
+results/hog_svm/error_analysis/summary.json
