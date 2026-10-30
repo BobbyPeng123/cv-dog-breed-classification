@@ -1,0 +1,50 @@
+{
+  "scope": "exploratory evaluation against externally assigned two-breed labels",
+  "label_limitation": "labels are Google Images dataset annotations, not DNA- or pedigree-verified ancestry",
+  "source_rows": 400,
+  "compatible_rows": 60,
+  "compatible_combinations": [
+    "german_sheprador",
+    "golden_labrador",
+    "goldenmute"
+  ],
+  "classifier_classes": [
+    "Cardigan",
+    "Chihuahua",
+    "German_shepherd",
+    "Labrador_retriever",
+    "Pembroke",
+    "Siberian_husky",
+    "beagle",
+    "golden_retriever",
+    "malamute",
+    "pug"
+  ],
+  "both_labels_in_top2": 0.45,
+  "at_least_one_label_in_top2": 0.8666666666666667,
+  "both_labels_in_top3": 0.5666666666666667,
+  "at_least_one_label_in_top3": 0.95,
+  "by_combination": {
+    "german_sheprador": {
+      "count": 20,
+      "both_labels_in_top2": 0.5,
+      "at_least_one_label_in_top2": 0.9,
+      "both_labels_in_top3": 0.6,
+      "at_least_one_label_in_top3": 0.95
+    },
+    "golden_labrador": {
+      "count": 20,
+      "both_labels_in_top2": 0.65,
+      "at_least_one_label_in_top2": 0.95,
+      "both_labels_in_top3": 0.85,
+      "at_least_one_label_in_top3": 1.0
+    },
+    "goldenmute": {
+      "count": 20,
+      "both_labels_in_top2": 0.2,
+      "at_least_one_label_in_top2": 0.75,
+      "both_labels_in_top3": 0.25,
+      "at_least_one_label_in_top3": 0.9
+    }
+  }
+}
