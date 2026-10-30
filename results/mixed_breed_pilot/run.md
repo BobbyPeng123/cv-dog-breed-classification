@@ -4,7 +4,7 @@ The experiment design, external data source, download instructions, and verifica
 
 ## Purpose
 
-This exploratory evaluation tests whether the existing ten-breed MobileNetV2 + linear SVM classifier places two externally assigned breed labels among its highest-scoring classes. It does not evaluate genetic ancestry.
+This exploratory evaluation compares whether the ten-breed MobileNetV2, ResNet18, and EfficientNet-B0 feature classifiers place two externally assigned breed labels among their highest-scoring classes. It does not evaluate genetic ancestry.
 
 ## Data and eligibility
 
@@ -20,21 +20,18 @@ The external images were used only for evaluation. They were not added to traini
 
 ## Method
 
-`src/evaluate_mixed_breed_pilot.py` applies the same frozen MobileNetV2 ImageNet preprocessing and feature extractor used in the ten-breed experiment, then loads the saved linear SVM fitted on the original training and validation data. For each external image, it ranks the ten classifier scores and checks whether the two assigned labels occur in the Top-2 and Top-3 predictions.
+`src/evaluate_mixed_breed_pilot.py` follows the main ablation protocol. It extracts frozen MobileNetV2, ResNet18, and EfficientNet-B0 features with the shared MobileNetV2 input transform, selects `C` on the original validation partition, and fits each final SVM on training plus validation. For each external image, it ranks the ten classifier scores and checks whether the two assigned labels occur in the Top-2 and Top-3 predictions.
 
 ## Results
 
-Across 60 images:
-
-- Both assigned labels appeared in Top-2 for 27/60 images (45.0%).
-- At least one assigned label appeared in Top-2 for 52/60 images (86.7%).
-- Both assigned labels appeared in Top-3 for 34/60 images (56.7%).
-- At least one assigned label appeared in Top-3 for 57/60 images (95.0%).
-
-The both-label Top-2 rate was 50% for German Shepherd + Labrador Retriever, 65% for Golden Retriever + Labrador Retriever, and 20% for Malamute + Golden Retriever.
+| Backbone | Both labels in Top-2 | At least one in Top-2 | Both labels in Top-3 | At least one in Top-3 |
+| --- | ---: | ---: | ---: | ---: |
+| MobileNetV2 | 45.0% | 86.7% | 56.7% | 95.0% |
+| ResNet18 | 56.7% | 95.0% | 73.3% | 100.0% |
+| EfficientNet-B0 | 41.7% | 96.7% | 65.0% | 98.3% |
 
 ## Interpretation
 
-This pilot measures agreement with the external dataset's two-breed annotations. The results show that the classifier often ranks at least one assigned breed highly, while recovering both assigned labels is more difficult. Because the labels are not ancestry-verified and the subset contains only three combinations, the pilot supports a limited image-label comparison rather than a claim about biological parentage.
+This pilot measures agreement with the external dataset's two-breed annotations. ResNet18 achieved the highest both-label Top-2 and Top-3 rates, while EfficientNet-B0 achieved the highest at-least-one-label Top-2 rate. Because the labels are not ancestry-verified and the subset contains only three combinations, the pilot supports a limited image-label comparison rather than a claim about biological parentage.
 
 Detailed outputs are in `metrics.json` and `predictions.csv`. The downloaded images remain outside the repository.

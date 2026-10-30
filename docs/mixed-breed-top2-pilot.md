@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-This pilot tests the mixed-breed Top-2 idea from the proposal with the existing ten-breed MobileNetV2 feature classifier. For each image, the experiment asks whether the two labels supplied by an external dataset appear among the classifier's two or three highest-scoring classes.
+This pilot tests the mixed-breed Top-2 idea from the proposal with the three pretrained backbones in the ten-breed ablation: MobileNetV2, ResNet18, and EfficientNet-B0. For each image, the experiment asks whether the two labels supplied by an external dataset appear among each classifier's two or three highest-scoring classes.
 
 The experiment measures agreement with image annotations. The external repository describes its data as a hand-curated Google Images collection and does not provide DNA results, pedigree records, owner confirmation, or per-image source records. Its two-breed annotations are therefore externally assigned labels rather than verified ancestry.
 
@@ -35,7 +35,7 @@ The eligibility filter selects 60 images from three combinations:
 - Golden Retriever + Labrador Retriever
 - Malamute + Golden Retriever
 
-The pilot uses the saved MobileNetV2 `IMAGENET1K_V2` feature extractor and the `StandardScaler` plus `LinearSVC` fitted on the original ten-breed training and validation images. The 60 external images are evaluation inputs only. They do not change `data/splits.csv`, model selection, or fitting.
+The pilot uses frozen ImageNet weights for MobileNetV2, ResNet18, and EfficientNet-B0. It follows the main ablation protocol: all backbones use the MobileNetV2 `IMAGENET1K_V2` input transform, validation macro-F1 selects the SVM parameter `C`, and the final `StandardScaler` plus `LinearSVC` is fitted on the original training and validation images. The 60 external images are evaluation inputs only. They do not change `data/splits.csv`, model selection, or fitting.
 
 For each image, the script ranks the decision scores for all ten classes and records four measures:
 
@@ -46,26 +46,19 @@ For each image, the script ranks the decision scores for all ten classes and rec
 
 ## Results
 
-| Measure | Count | Rate |
-| --- | ---: | ---: |
-| Both labels in Top-2 | 27 / 60 | 45.0% |
-| At least one label in Top-2 | 52 / 60 | 86.7% |
-| Both labels in Top-3 | 34 / 60 | 56.7% |
-| At least one label in Top-3 | 57 / 60 | 95.0% |
+| Backbone | Both labels in Top-2 | At least one in Top-2 | Both labels in Top-3 | At least one in Top-3 |
+| --- | ---: | ---: | ---: | ---: |
+| MobileNetV2 | 45.0% | 86.7% | 56.7% | 95.0% |
+| ResNet18 | **56.7%** | 95.0% | **73.3%** | **100.0%** |
+| EfficientNet-B0 | 41.7% | **96.7%** | 65.0% | 98.3% |
 
-The both-label Top-2 rates were 50% for German Shepherd + Labrador Retriever, 65% for Golden Retriever + Labrador Retriever, and 20% for Malamute + Golden Retriever.
+ResNet18 achieved the highest both-label Top-2 and Top-3 rates. EfficientNet-B0 achieved the highest at-least-one-label Top-2 rate. These rankings differ from the purebred ten-breed test, where EfficientNet-B0 had the highest accuracy, so the mixed-breed pilot measures a different behavior.
 
-The results show that the classifier often ranks at least one assigned label highly, while placing both labels in Top-2 is more difficult. The evidence supports this image-label agreement statement for the selected 60 images. It does not support a conclusion about biological parentage.
+The results show that all three classifiers often rank at least one assigned label highly, while placing both labels in Top-2 is more difficult. The evidence supports this image-label agreement statement for the selected 60 images. It does not support a conclusion about biological parentage.
 
 ## Download and reproduction
 
-First reproduce the MobileNetV2 ten-breed model by following [`docs/ten-breed-comparison.md`](ten-breed-comparison.md). The following local file must exist before the pilot runs:
-
-```text
-results/mobilenet_v2_svm/model.joblib
-```
-
-The model file is intentionally ignored by Git, so a fresh clone must extract the Stanford Dogs features and run `src/train_pretrained_svm.py` before this experiment.
+Install the pretrained-feature dependencies and place the Stanford Dogs `Images` directory at `../images/Images`, as described in [`docs/ten-breed-comparison.md`](ten-breed-comparison.md). The pilot rebuilds the three downstream classifiers from `data/splits.csv`; it does not require ignored `.joblib` files.
 
 Download the external annotations and images into the ignored `data/external/` directory:
 
@@ -102,7 +95,6 @@ Run the pilot:
 ./.venv/bin/python src/evaluate_mixed_breed_pilot.py \
   --annotations data/external/mixed_breed_pilot/mixed_breeds.csv \
   --images data/external/mixed_breed_pilot \
-  --model results/mobilenet_v2_svm/model.joblib \
   --output results/mixed_breed_pilot
 ```
 
@@ -121,7 +113,7 @@ git diff -- \
   results/mixed_breed_pilot/predictions.csv
 ```
 
-An empty diff confirms that the regenerated results match the committed records. For a manual check, open `predictions.csv` and confirm that `both_in_top2` is true exactly when `top1` and `top2` contain both assigned labels, regardless of order.
+An empty diff confirms that the regenerated results match the committed records. For a manual check, open `predictions.csv` and confirm for one backbone that `<model>_both_in_top2` is true exactly when `<model>_top1` and `<model>_top2` contain both assigned labels, regardless of order.
 
 ## Files to review
 
