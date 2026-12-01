@@ -1,0 +1,3 @@
+Figure 2. Ten-breed accuracy using frozen features and a linear SVM. The evaluation uses 258 test images after excluding one recovered test image that has identical bytes to a validation image. The random frozen ResNet18 bar shows the mean across three initialization seeds; its error bar shows sample standard deviation, not a confidence interval.
+
+Evidence: results/backbone_ablation/summary.csv and random_seed_summary.csv. The plotted accuracies were checked against the 258-image prediction files, and the random-control mean and sample SD were recomputed from all three seeds. The random network was not trained from scratch. All variants use shared preprocessing and study-specific SVM selection.

@@ -1,0 +1,3 @@
+Figure 1. HOG + linear SVM and pretrained MobileNetV2 features + linear SVM on the same 258-image ten-breed test set. All scores use a 0–1 scale.
+
+Evidence: results/hog_svm_258/metrics.json and results/backbone_ablation/ten_breed/mobilenet_v2-seed100/metrics.json (test_without_fit_duplicates). Both methods use the same image identities after excluding a recovered test image with bytes also present in validation. Accuracy, macro-F1, top-3, and confusion matrices were independently checked against saved scores and sample-level predictions. HOG was rerun to provide complete rankings for the 258-image evaluation.
