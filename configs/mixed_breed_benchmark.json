@@ -1,0 +1,63 @@
+{
+  "seed": 100,
+  "source": {
+    "repository": "luciaharley/pytorch-dog-classifier",
+    "revision": "ceab423a7d9a4049da2a2f42548df639c395a2c5",
+    "annotation_sha256": "e297188fdb4e332235f6c3b55df1b6867f99bce42b7a821b19a8347a08cb7624",
+    "archive_sha256": "0ad3a9d6ae3b8dd91e2f1ac31ecd963b427649f2970571fde957f191c8050c7d"
+  },
+  "paths": {
+    "annotations": "data/external/mixed_breed_benchmark/mixed_breeds.csv",
+    "images": "data/external/mixed_breed_benchmark/mixed_breeds",
+    "stanford_images": "data/external/stanford_dogs/Images",
+    "results": "results/mixed_breed_benchmark"
+  },
+  "aliases": {
+    "poodle": ["miniature poodle", "standard poodle", "toy poodle"],
+    "corgi": ["cardigan", "pembroke"],
+    "bulldog": ["boston bull", "french bulldog"],
+    "spaniel": ["blenheim spaniel", "brittany spaniel", "cocker spaniel", "japanese spaniel", "sussex spaniel", "welsh springer spaniel"],
+    "terrier": ["airedale", "australian terrier", "bedlington terrier", "border terrier", "boston bull", "cairn", "dandie dinmont", "irish terrier", "kerry blue terrier", "lakeland terrier", "norfolk terrier", "norwich terrier", "scotch terrier", "sealyham terrier", "soft-coated wheaten terrier", "staffordshire bullterrier", "tibetan terrier", "west highland white terrier", "wire-haired fox terrier", "yorkshire terrier"],
+    "husky": ["eskimo dog", "siberian husky"]
+  },
+  "imagenet": {
+    "models": ["mobilenet_v2", "resnet18", "efficientnet_b0", "resnet50", "convnext_tiny", "vit_b_16"],
+    "smoke_models": ["mobilenet_v2"],
+    "vocabularies": ["120", "24"],
+    "batch_size": 16
+  },
+  "vlm": {
+    "models": ["clip_vit_b32", "clip_vit_l14", "siglip_base", "siglip_so400m"],
+    "smoke_models": ["clip_vit_b32"],
+    "prompt_templates": ["a photo of a {} dog", "a close-up photo of a {}", "a photo of a {} breed dog", "a pet {} dog", "a dog that looks like a {}"],
+    "pairwise_prompts": true,
+    "pairwise_model": "clip_vit_l14",
+    "batch_size": 16,
+    "flip_tta": true
+  },
+  "fusion": {
+    "weights": [0.3, 0.5, 0.7],
+    "residual_strengths": [0.0, 0.5, 1.0],
+    "models": ["clip_vit_l14", "siglip_so400m"],
+    "smoke_models": ["clip_vit_b32", "siglip_base"]
+  },
+  "qwen": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "max_new_tokens": 32
+  },
+  "finetune": {
+    "epochs": 5,
+    "smoke_steps": 2,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "groups": {
+    "akc": {
+      "golden retriever": "Sporting", "labrador retriever": "Sporting", "cocker spaniel": "Sporting", "brittany spaniel": "Sporting", "german short-haired pointer": "Sporting", "weimaraner": "Sporting",
+      "basset": "Hound", "beagle": "Hound", "border collie": "Herding", "german shepherd": "Herding",
+      "boxer": "Working", "great pyrenees": "Working", "malamute": "Working", "rottweiler": "Working", "saint bernard": "Working", "samoyed": "Working", "siberian husky": "Working",
+      "chihuahua": "Toy", "maltese dog": "Toy", "pomeranian": "Toy", "pug": "Toy", "shih-tzu": "Toy", "yorkshire terrier": "Toy", "standard poodle": "Non-Sporting"
+    }
+  }
+}

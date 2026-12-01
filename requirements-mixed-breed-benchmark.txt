@@ -1,0 +1,9 @@
+# Install torch and torchvision from the index appropriate for the target device.
+torch==2.2.2
+torchvision==0.17.2
+numpy==1.26.4
+pandas==2.3.3
+Pillow==12.3.0
+matplotlib==3.10.8
+transformers==4.57.3
+safetensors==0.7.0
