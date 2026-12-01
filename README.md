@@ -2,7 +2,7 @@
 
 Team workspace for a computer vision project comparing **HOG + linear SVM** with **pretrained visual features + a lightweight classifier**, with particular attention to visually similar dog breeds.
 
-**Current status: experiments and report drafting.** The repository contains the team's [ten-breed comparison](docs/ten-breed-comparison.md), separate [four-retriever experiments](experiments/four_retrievers/README.md), and a [frozen-backbone/pretraining ablation](docs/backbone-ablation.md). These studies use different evaluation protocols; read their evidence and limitations before comparing numbers. Bracketed fields in the midterm draft remain tentative placeholders, not findings.
+**Current status: experiments and report drafting.** The repository contains the team's [ten-breed comparison](docs/ten-breed-comparison.md), separate [four-retriever experiments](experiments/four_retrievers/README.md), a [frozen-backbone/pretraining ablation](docs/backbone-ablation.md), and an [exploratory mixed-breed Top-2 pilot](docs/mixed-breed-top2-pilot.md). These studies use different evaluation protocols; read their evidence and limitations before comparing numbers. Bracketed fields in the midterm draft remain tentative placeholders, not findings.
 
 ## Start here
 
@@ -13,6 +13,7 @@ Team workspace for a computer vision project comparing **HOG + linear SVM** with
 - [References](docs/references.md) — citations to verify and the original proposal to attach.
 - [Contribution guide](CONTRIBUTING.md) — browser edits and Git workflow.
 - [Backbone ablation](docs/backbone-ablation.md) — MobileNetV2, ResNet18, EfficientNet-B0, and random frozen controls, including the discovered duplicate-image audit.
+- [Mixed-breed Top-2 pilot](docs/mixed-breed-top2-pilot.md) — external data source, eligibility rule, results, and reproduction steps.
 
 **To teammates:** Here is a starting structure. Bracketed fields are tentative and may be answered, changed, removed, or deferred. Please propose a time, with your time zone, for the next content discussion in an issue or in [discussion notes](docs/discussions.md).
 
@@ -47,7 +48,7 @@ After accepting a collaborator invitation, open a file on GitHub, choose **Edit*
 
 Start by filling in your row in `TEAM.md` and claiming a task in `docs/work-plan.md` through a pull request. Use Issues for questions and task tracking; include a link to the relevant report section or evidence.
 
-For runnable commands and dependencies, see the [ten-breed reproduction guide](docs/ten-breed-comparison.md), [four-retriever reproduction guide](experiments/four_retrievers/README.md), and [backbone ablation guide](docs/backbone-ablation.md). The shared midterm report still needs the team's reviewed findings and member information.
+For runnable commands and dependencies, see the [ten-breed reproduction guide](docs/ten-breed-comparison.md), [four-retriever reproduction guide](experiments/four_retrievers/README.md), [backbone ablation guide](docs/backbone-ablation.md), and [mixed-breed pilot guide](docs/mixed-breed-top2-pilot.md). The shared midterm report still needs the team's reviewed findings and member information.
 
 ## Evidence and shared files
 

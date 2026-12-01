@@ -1,0 +1,204 @@
+{
+  "scope": "exploratory evaluation against externally assigned two-breed labels",
+  "label_limitation": "labels are Google Images dataset annotations, not DNA- or pedigree-verified ancestry",
+  "source_rows": 400,
+  "compatible_rows": 60,
+  "compatible_combinations": [
+    "german_sheprador",
+    "golden_labrador",
+    "goldenmute"
+  ],
+  "fit_counts": {
+    "train": 1206,
+    "val": 259
+  },
+  "preprocessing": "MobileNet_V2_Weights.IMAGENET1K_V2 common transform for all backbones",
+  "models": {
+    "mobilenet_v2": {
+      "selected_c": 0.001,
+      "validation_selection": {
+        "C": 0.001,
+        "accuracy": 0.8803088803088803,
+        "macro_f1": 0.8795097340484646
+      },
+      "validation_sweep": [
+        {
+          "C": 0.001,
+          "accuracy": 0.8803088803088803,
+          "macro_f1": 0.8795097340484646
+        },
+        {
+          "C": 0.01,
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.8658585480778493
+        },
+        {
+          "C": 0.1,
+          "accuracy": 0.861003861003861,
+          "macro_f1": 0.8637664151224363
+        },
+        {
+          "C": 1.0,
+          "accuracy": 0.8494208494208494,
+          "macro_f1": 0.8530714320009827
+        },
+        {
+          "C": 10.0,
+          "accuracy": 0.8532818532818532,
+          "macro_f1": 0.8569688242912321
+        }
+      ],
+      "both_labels_in_top2": 0.45,
+      "at_least_one_label_in_top2": 0.8666666666666667,
+      "both_labels_in_top3": 0.5666666666666667,
+      "at_least_one_label_in_top3": 0.95,
+      "by_combination": {
+        "german_sheprador": {
+          "count": 20,
+          "both_labels_in_top2": 0.5,
+          "at_least_one_label_in_top2": 0.9,
+          "both_labels_in_top3": 0.6,
+          "at_least_one_label_in_top3": 0.95
+        },
+        "golden_labrador": {
+          "count": 20,
+          "both_labels_in_top2": 0.65,
+          "at_least_one_label_in_top2": 0.95,
+          "both_labels_in_top3": 0.85,
+          "at_least_one_label_in_top3": 1.0
+        },
+        "goldenmute": {
+          "count": 20,
+          "both_labels_in_top2": 0.2,
+          "at_least_one_label_in_top2": 0.75,
+          "both_labels_in_top3": 0.25,
+          "at_least_one_label_in_top3": 0.9
+        }
+      }
+    },
+    "resnet18": {
+      "selected_c": 0.001,
+      "validation_selection": {
+        "C": 0.001,
+        "accuracy": 0.8996138996138996,
+        "macro_f1": 0.9001812890930415
+      },
+      "validation_sweep": [
+        {
+          "C": 0.001,
+          "accuracy": 0.8996138996138996,
+          "macro_f1": 0.9001812890930415
+        },
+        {
+          "C": 0.01,
+          "accuracy": 0.8725868725868726,
+          "macro_f1": 0.8729322147183629
+        },
+        {
+          "C": 0.1,
+          "accuracy": 0.8494208494208494,
+          "macro_f1": 0.847972838547915
+        },
+        {
+          "C": 1.0,
+          "accuracy": 0.8494208494208494,
+          "macro_f1": 0.8469568450752112
+        },
+        {
+          "C": 10.0,
+          "accuracy": 0.8416988416988417,
+          "macro_f1": 0.8403126959356564
+        }
+      ],
+      "both_labels_in_top2": 0.5666666666666667,
+      "at_least_one_label_in_top2": 0.95,
+      "both_labels_in_top3": 0.7333333333333333,
+      "at_least_one_label_in_top3": 1.0,
+      "by_combination": {
+        "german_sheprador": {
+          "count": 20,
+          "both_labels_in_top2": 0.6,
+          "at_least_one_label_in_top2": 1.0,
+          "both_labels_in_top3": 0.8,
+          "at_least_one_label_in_top3": 1.0
+        },
+        "golden_labrador": {
+          "count": 20,
+          "both_labels_in_top2": 0.85,
+          "at_least_one_label_in_top2": 1.0,
+          "both_labels_in_top3": 0.9,
+          "at_least_one_label_in_top3": 1.0
+        },
+        "goldenmute": {
+          "count": 20,
+          "both_labels_in_top2": 0.25,
+          "at_least_one_label_in_top2": 0.85,
+          "both_labels_in_top3": 0.5,
+          "at_least_one_label_in_top3": 1.0
+        }
+      }
+    },
+    "efficientnet_b0": {
+      "selected_c": 0.001,
+      "validation_selection": {
+        "C": 0.001,
+        "accuracy": 0.9382239382239382,
+        "macro_f1": 0.937605606619711
+      },
+      "validation_sweep": [
+        {
+          "C": 0.001,
+          "accuracy": 0.9382239382239382,
+          "macro_f1": 0.937605606619711
+        },
+        {
+          "C": 0.01,
+          "accuracy": 0.9343629343629344,
+          "macro_f1": 0.9332320637018185
+        },
+        {
+          "C": 0.1,
+          "accuracy": 0.9111969111969112,
+          "macro_f1": 0.9100512654710192
+        },
+        {
+          "C": 1.0,
+          "accuracy": 0.9111969111969112,
+          "macro_f1": 0.9100512654710192
+        },
+        {
+          "C": 10.0,
+          "accuracy": 0.9111969111969112,
+          "macro_f1": 0.9100512654710192
+        }
+      ],
+      "both_labels_in_top2": 0.4166666666666667,
+      "at_least_one_label_in_top2": 0.9666666666666667,
+      "both_labels_in_top3": 0.65,
+      "at_least_one_label_in_top3": 0.9833333333333333,
+      "by_combination": {
+        "german_sheprador": {
+          "count": 20,
+          "both_labels_in_top2": 0.35,
+          "at_least_one_label_in_top2": 1.0,
+          "both_labels_in_top3": 0.6,
+          "at_least_one_label_in_top3": 1.0
+        },
+        "golden_labrador": {
+          "count": 20,
+          "both_labels_in_top2": 0.65,
+          "at_least_one_label_in_top2": 1.0,
+          "both_labels_in_top3": 0.9,
+          "at_least_one_label_in_top3": 1.0
+        },
+        "goldenmute": {
+          "count": 20,
+          "both_labels_in_top2": 0.25,
+          "at_least_one_label_in_top2": 0.9,
+          "both_labels_in_top3": 0.45,
+          "at_least_one_label_in_top3": 0.95
+        }
+      }
+    }
+  }
+}
