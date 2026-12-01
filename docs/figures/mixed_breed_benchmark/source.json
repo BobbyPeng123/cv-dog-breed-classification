@@ -1,0 +1,42 @@
+{
+  "fig_20_breeds_polarization.png": {
+    "bytes": 138540,
+    "sha256": "95bc641e0bd153a43bb69945e374acae22f3b1c8486b9618a1b2766c4a3d5b3e",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_24breed_5paradigms_summary.png": {
+    "bytes": 246183,
+    "sha256": "de39a5453e13a4b1cc04c0c4bba4f65a5f8ad7cefa1f1f6f4e937f0ee5882712",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_24breed_evolution_summary.png": {
+    "bytes": 235228,
+    "sha256": "2731eb888c8fd621f965d116bacead1af9fe4ed7ec0f0443158848fcf1375a8b",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_akc_group_recall.png": {
+    "bytes": 95867,
+    "sha256": "7b7355c219419bc68267a0f55fbb415bdb99e75d7b1ec9bf82dd1e489d93a27e",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_case_study_grid.png": {
+    "bytes": 2484791,
+    "sha256": "624490043b809dec6900ea71d6aec8fe84a08f20528447913141f157ffbb26e4",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_selective_prediction.png": {
+    "bytes": 108930,
+    "sha256": "b429a45b4db96f4f846d9ab7719f474cff6ef4cf239ad6586c50d17bd74249cb",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "fig_vocab_model_comparison.png": {
+    "bytes": 128665,
+    "sha256": "415c117ebb96c6d698a4036c93818da769e04964dc5cfb98896c9f137fbf4530",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  },
+  "mixed_400_comparison.png": {
+    "bytes": 79324,
+    "sha256": "289f57e34f6bc697b64270dfd6dd7d2729ed3e0117d99d1cf0d13d5692bbdb9c",
+    "source_run": "results/mixed_breed_benchmark/exploratory-export-399"
+  }
+}

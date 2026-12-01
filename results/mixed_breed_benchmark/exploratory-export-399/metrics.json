@@ -1,0 +1,778 @@
+{
+  "excluded_sample_count": 1,
+  "input_row_count": 400,
+  "metric_definitions": {
+    "both_top_k": "both source category labels appear within the first k predictions",
+    "one_top_k": "at least one source category label appears within the first k predictions",
+    "units": "Summary tables retain their original percentage units."
+  },
+  "predictions": {
+    "imagenet_rows": 4788,
+    "qwen_rows": 399,
+    "row_count": 5187,
+    "sample_id_recovery": "Image identifiers were recovered by verified row-order equality with the initial 399-sample export."
+  },
+  "provenance": {
+    "code_commit_used_for_execution": "unavailable",
+    "environment": "exact package versions unavailable",
+    "execution_command": "unavailable",
+    "hardware": "GPU runtime; exact model unavailable",
+    "imported_on": "2026-11-30",
+    "source": "downloaded exploratory result export",
+    "source_files": [
+      {
+        "bytes": 138540,
+        "file": "fig_20_breeds_polarization.png",
+        "sha256": "95bc641e0bd153a43bb69945e374acae22f3b1c8486b9618a1b2766c4a3d5b3e"
+      },
+      {
+        "bytes": 246183,
+        "file": "fig_24breed_5paradigms_summary.png",
+        "sha256": "de39a5453e13a4b1cc04c0c4bba4f65a5f8ad7cefa1f1f6f4e937f0ee5882712"
+      },
+      {
+        "bytes": 235228,
+        "file": "fig_24breed_evolution_summary.png",
+        "sha256": "2731eb888c8fd621f965d116bacead1af9fe4ed7ec0f0443158848fcf1375a8b"
+      },
+      {
+        "bytes": 95867,
+        "file": "fig_akc_group_recall.png",
+        "sha256": "7b7355c219419bc68267a0f55fbb415bdb99e75d7b1ec9bf82dd1e489d93a27e"
+      },
+      {
+        "bytes": 2484791,
+        "file": "fig_case_study_grid.png",
+        "sha256": "624490043b809dec6900ea71d6aec8fe84a08f20528447913141f157ffbb26e4"
+      },
+      {
+        "bytes": 108930,
+        "file": "fig_selective_prediction.png",
+        "sha256": "b429a45b4db96f4f846d9ab7719f474cff6ef4cf239ad6586c50d17bd74249cb"
+      },
+      {
+        "bytes": 128665,
+        "file": "fig_vocab_model_comparison.png",
+        "sha256": "415c117ebb96c6d698a4036c93818da769e04964dc5cfb98896c9f137fbf4530"
+      },
+      {
+        "bytes": 490,
+        "file": "mixed_399_advanced_methods.csv",
+        "sha256": "cd62d7999d76f4a87a101d04a3cb0525c1e87c72e5fd2b3c3ab4db32efb12403"
+      },
+      {
+        "bytes": 127,
+        "file": "mixed_399_akc_groups.csv",
+        "sha256": "37eea628fbb1957a2c2837d3f21642cc6d5d911fb3c3a7751c7453a709413c89"
+      },
+      {
+        "bytes": 187,
+        "file": "mixed_399_clip_24breed.csv",
+        "sha256": "d8d33feb3dab68e560793522d7ed3f6401ea7d84a90b520aa4dce5df6c24d391"
+      },
+      {
+        "bytes": 320,
+        "file": "mixed_399_clip_effnet_ensemble.csv",
+        "sha256": "556bf1689e62147b627bbfa5644bd6e4b6bbd0678295637b9503cbd76ec3af6c"
+      },
+      {
+        "bytes": 291,
+        "file": "mixed_399_clip_large_ensemble.csv",
+        "sha256": "ff3ed0edc51a047b94bd09eada6b6e8da1f1ee032eac5aae0d9da08156f5c302"
+      },
+      {
+        "bytes": 352150,
+        "file": "mixed_399_detailed_all_models.csv",
+        "sha256": "3dfc322cb950904bc5d8a810f3719dfdccb30eee883965e95999ddd968cb7010"
+      },
+      {
+        "bytes": 337,
+        "file": "mixed_399_functional_groups_expanded.csv",
+        "sha256": "eee992e22451987d3e3ad2a7cbd707f284dcb8f057316172808fe8eedc29f8ef"
+      },
+      {
+        "bytes": 608,
+        "file": "mixed_399_model_vocab_ablation.csv",
+        "sha256": "b0a467ab13bdb91b187321d2b8484dbbc7cb714e151b127d22cdd028b83686d4"
+      },
+      {
+        "bytes": 54719,
+        "file": "mixed_399_qwen25vl_logs.csv",
+        "sha256": "e1754d51c0efbcac6a03bc5a663ba28d349c7b0ef6d18a303179e05163833d6e"
+      },
+      {
+        "bytes": 97,
+        "file": "mixed_399_qwen25vl_results.csv",
+        "sha256": "13a80e6e06066e3caaaf7fa09e6d7635ca799e78508871cc7626c5720a652eff"
+      },
+      {
+        "bytes": 354,
+        "file": "mixed_399_residual_subtraction.csv",
+        "sha256": "6f03a141e69654c119e4a56ee6a14ab0c17fe3014fea4ef525019feb2a8e6408"
+      },
+      {
+        "bytes": 203,
+        "file": "mixed_399_routeA_mixup_bce.csv",
+        "sha256": "d6cfa37e3b6dd24d2a367a325fb665cdd11047795d025318de9fda4a76126988"
+      },
+      {
+        "bytes": 179,
+        "file": "mixed_399_selective_prediction.csv",
+        "sha256": "f44b22479e44c31bc748d1ea15cf620dd812f12f0873ba0c36a9e465ea974066"
+      },
+      {
+        "bytes": 335,
+        "file": "mixed_399_siglip_so400m_results.csv",
+        "sha256": "0b384b6e38763c3e53ebbb30d16965d6fdf5b178dd3258f8e24c77a1511a7236"
+      },
+      {
+        "bytes": 350,
+        "file": "mixed_399_siglip_tri_ensemble.csv",
+        "sha256": "aa92cfe1c5faf5ec8020a6a2915f7e268d263487f1692dab97bfd89ca35fc6f9"
+      },
+      {
+        "bytes": 363,
+        "file": "mixed_399_so400m_tta_results.csv",
+        "sha256": "76bf612d9553c6dc537acfa7cce858fef27a62abd085b511a63150a46276f32b"
+      },
+      {
+        "bytes": 359,
+        "file": "mixed_399_vlm_120breed.csv",
+        "sha256": "c5f9f5e73f3e8dc415cb0e3d9b9966689517577be0a3887fd589e4f0653770d4"
+      },
+      {
+        "bytes": 79324,
+        "file": "mixed_400_comparison.png",
+        "sha256": "289f57e34f6bc697b64270dfd6dd7d2729ed3e0117d99d1cf0d13d5692bbdb9c"
+      },
+      {
+        "bytes": 162025,
+        "file": "mixed_400_predictions.csv",
+        "sha256": "c4f548489cee38c033717e49f98cb472552827f5ef79842f512019ca61298046"
+      },
+      {
+        "bytes": 218,
+        "file": "mixed_400_summary.csv",
+        "sha256": "00373eabe6ded0736614094fc30636b8414b259badb0e823bfd6f480060d750d"
+      }
+    ]
+  },
+  "run_id": "exploratory-export-399",
+  "sample_count": 399,
+  "schema_version": 1,
+  "scope": "exploratory recovery of externally assigned source category labels",
+  "status": "imported_exploratory_evidence",
+  "summary_tables": {
+    "mixed_399_advanced_methods": [
+      {
+        "Both@2": 27.57,
+        "Both@3": 49.37,
+        "Method": "SigLIP Residual (lam=0.0)",
+        "One@2": 90.23,
+        "One@3": 94.74
+      },
+      {
+        "Both@2": 27.07,
+        "Both@3": 49.37,
+        "Method": "SigLIP Residual (lam=0.3)",
+        "One@2": 89.97,
+        "One@3": 94.74
+      },
+      {
+        "Both@2": 27.32,
+        "Both@3": 49.12,
+        "Method": "SigLIP Residual (lam=0.5)",
+        "One@2": 89.72,
+        "One@3": 94.49
+      },
+      {
+        "Both@2": 27.57,
+        "Both@3": 49.62,
+        "Method": "SigLIP Residual (lam=0.7)",
+        "One@2": 89.22,
+        "One@3": 94.74
+      },
+      {
+        "Both@2": 30.33,
+        "Both@3": 52.13,
+        "Method": "Fused Residual (CLIP-L+SigLIP, lam=0.4)",
+        "One@2": 90.23,
+        "One@3": 94.74
+      },
+      {
+        "Both@2": 31.08,
+        "Both@3": 52.38,
+        "Method": "Fused Residual (CLIP-L+SigLIP, lam=0.5)",
+        "One@2": 89.97,
+        "One@3": 95.24
+      },
+      {
+        "Both@2": 30.83,
+        "Both@3": 52.38,
+        "Method": "Fused Residual (CLIP-L+SigLIP, lam=0.6)",
+        "One@2": 89.97,
+        "One@3": 95.24
+      },
+      {
+        "Both@2": 27.32,
+        "Both@3": 42.61,
+        "Method": "CLIP-L Multi-Crop Voting (6 views)",
+        "One@2": 89.72,
+        "One@3": 93.98
+      }
+    ],
+    "mixed_399_akc_groups": [
+      {
+        "Both@2 (%)": 31.08,
+        "Both@3 (%)": 52.38,
+        "Granularity": "24 Fine-Grained Breeds",
+        "One@2 (%)": 89.97
+      },
+      {
+        "Both@2 (%)": 55.89,
+        "Both@3 (%)": 75.69,
+        "Granularity": "6 AKC Functional Groups",
+        "One@2 (%)": 98.75
+      }
+    ],
+    "mixed_399_clip_24breed": [
+      {
+        "Avg Margin (Hit)": 0.55,
+        "Avg Margin (Miss)": 0.517,
+        "Both in Top-2 (%)": 27.82,
+        "Both in Top-3 (%)": 42.36,
+        "Model": "CLIP ViT-B/32 (Zero-Shot)",
+        "One in Top-2 (%)": 82.96,
+        "One in Top-3 (%)": 90.48,
+        "Vocab": "24-Breed"
+      }
+    ],
+    "mixed_399_clip_effnet_ensemble": [
+      {
+        "Both in Top-2 (%)": 26.07,
+        "Both in Top-3 (%)": 38.1,
+        "Method": "EffNet-B0 only",
+        "One in Top-2 (%)": 83.21,
+        "One in Top-3 (%)": 88.97
+      },
+      {
+        "Both in Top-2 (%)": 29.32,
+        "Both in Top-3 (%)": 42.36,
+        "Method": "Ensemble (0.3 CLIP + 0.7 EffNet)",
+        "One in Top-2 (%)": 83.46,
+        "One in Top-3 (%)": 90.48
+      },
+      {
+        "Both in Top-2 (%)": 30.83,
+        "Both in Top-3 (%)": 43.11,
+        "Method": "Ensemble (0.5 CLIP + 0.5 EffNet)",
+        "One in Top-2 (%)": 83.21,
+        "One in Top-3 (%)": 91.48
+      },
+      {
+        "Both in Top-2 (%)": 30.33,
+        "Both in Top-3 (%)": 43.36,
+        "Method": "Ensemble (0.7 CLIP + 0.3 EffNet)",
+        "One in Top-2 (%)": 83.96,
+        "One in Top-3 (%)": 91.48
+      },
+      {
+        "Both in Top-2 (%)": 27.82,
+        "Both in Top-3 (%)": 42.36,
+        "Method": "CLIP only",
+        "One in Top-2 (%)": 82.96,
+        "One in Top-3 (%)": 90.48
+      }
+    ],
+    "mixed_399_clip_large_ensemble": [
+      {
+        "Both in Top-2 (%)": 28.07,
+        "Both in Top-3 (%)": 44.86,
+        "Method": "CLIP ViT-L/14 (Prompt Ens.)",
+        "One in Top-2 (%)": 88.47,
+        "One in Top-3 (%)": 94.24
+      },
+      {
+        "Both in Top-2 (%)": 29.82,
+        "Both in Top-3 (%)": 46.62,
+        "Method": "Linear: 0.5 CLIP-L + 0.5 EffNet",
+        "One in Top-2 (%)": 87.47,
+        "One in Top-3 (%)": 93.98
+      },
+      {
+        "Both in Top-2 (%)": 29.82,
+        "Both in Top-3 (%)": 46.37,
+        "Method": "Linear: 0.7 CLIP-L + 0.3 EffNet",
+        "One in Top-2 (%)": 87.72,
+        "One in Top-3 (%)": 94.49
+      },
+      {
+        "Both in Top-2 (%)": 27.82,
+        "Both in Top-3 (%)": 45.86,
+        "Method": "GeomMean: CLIP-L * EffNet",
+        "One in Top-2 (%)": 88.22,
+        "One in Top-3 (%)": 93.48
+      }
+    ],
+    "mixed_399_functional_groups_expanded": [
+      {
+        "Both@2 (%)": 57.39,
+        "Both@3 (%)": 76.94,
+        "One@2 (%)": 98.25,
+        "One@3 (%)": 99.75,
+        "Setting": "AKC 6 Groups (Standard) [SigLIP-SO400M (lam=0.5)]"
+      },
+      {
+        "Both@2 (%)": 54.89,
+        "Both@3 (%)": 75.69,
+        "One@2 (%)": 98.25,
+        "One@3 (%)": 99.75,
+        "Setting": "AKC 6 Groups (Strict >=2x) [SigLIP-SO400M (lam=0.5)]"
+      },
+      {
+        "Both@2 (%)": 74.69,
+        "Both@3 (%)": 87.97,
+        "One@2 (%)": 97.74,
+        "One@3 (%)": 99.5,
+        "Setting": "Dog Size 3 Groups [SigLIP-SO400M (lam=0.5)]"
+      },
+      {
+        "Both@2 (%)": 90.48,
+        "Both@3 (%)": 96.99,
+        "One@2 (%)": 100,
+        "One@3 (%)": 100,
+        "Setting": "Coat Type 3 Groups [SigLIP-SO400M (lam=0.5)]"
+      }
+    ],
+    "mixed_399_model_vocab_ablation": [
+      {
+        "Both in Top-2 (%)": 4.51,
+        "Both in Top-3 (%)": 8.02,
+        "Model": "MobileNetV2",
+        "One in Top-2 (%)": 55.89,
+        "One in Top-3 (%)": 66.17,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 22.56,
+        "Both in Top-3 (%)": 34.59,
+        "Model": "MobileNetV2",
+        "One in Top-2 (%)": 82.96,
+        "One in Top-3 (%)": 87.22,
+        "Vocab": "24-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 6.02,
+        "Both in Top-3 (%)": 10.03,
+        "Model": "ResNet18",
+        "One in Top-2 (%)": 57.39,
+        "One in Top-3 (%)": 65.91,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 24.56,
+        "Both in Top-3 (%)": 36.34,
+        "Model": "ResNet18",
+        "One in Top-2 (%)": 84.46,
+        "One in Top-3 (%)": 91.48,
+        "Vocab": "24-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 4.51,
+        "Both in Top-3 (%)": 10.53,
+        "Model": "EfficientNet-B0",
+        "One in Top-2 (%)": 57.64,
+        "One in Top-3 (%)": 65.66,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 26.07,
+        "Both in Top-3 (%)": 38.1,
+        "Model": "EfficientNet-B0",
+        "One in Top-2 (%)": 83.21,
+        "One in Top-3 (%)": 88.97,
+        "Vocab": "24-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 4.01,
+        "Both in Top-3 (%)": 6.27,
+        "Model": "ResNet50",
+        "One in Top-2 (%)": 59.4,
+        "One in Top-3 (%)": 67.92,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 21.8,
+        "Both in Top-3 (%)": 35.34,
+        "Model": "ResNet50",
+        "One in Top-2 (%)": 83.96,
+        "One in Top-3 (%)": 90.48,
+        "Vocab": "24-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 4.51,
+        "Both in Top-3 (%)": 7.27,
+        "Model": "ConvNeXt-Tiny",
+        "One in Top-2 (%)": 58.9,
+        "One in Top-3 (%)": 68.92,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 23.56,
+        "Both in Top-3 (%)": 36.59,
+        "Model": "ConvNeXt-Tiny",
+        "One in Top-2 (%)": 85.21,
+        "One in Top-3 (%)": 90.98,
+        "Vocab": "24-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 6.27,
+        "Both in Top-3 (%)": 9.02,
+        "Model": "ViT-B/16",
+        "One in Top-2 (%)": 55.89,
+        "One in Top-3 (%)": 66.17,
+        "Vocab": "120-Breed"
+      },
+      {
+        "Both in Top-2 (%)": 23.06,
+        "Both in Top-3 (%)": 36.34,
+        "Model": "ViT-B/16",
+        "One in Top-2 (%)": 86.72,
+        "One in Top-3 (%)": 91.48,
+        "Vocab": "24-Breed"
+      }
+    ],
+    "mixed_399_qwen25vl_results": [
+      {
+        "Both@2": 14.79,
+        "Both@3": 28.32,
+        "Method": "Qwen2.5-VL-3B-Instruct (MLLM Zero-Shot)",
+        "One@2": 75.19,
+        "One@3": 80.45
+      }
+    ],
+    "mixed_399_residual_subtraction": [
+      {
+        "Both in Top-2 (%)": 28.07,
+        "Both in Top-3 (%)": 44.86,
+        "Method": "Baseline (lam=0.0)",
+        "One in Top-2 (%)": 88.47,
+        "One in Top-3 (%)": 94.24
+      },
+      {
+        "Both in Top-2 (%)": 31.58,
+        "Both in Top-3 (%)": 49.37,
+        "Method": "Residual Sub (lam=0.5)",
+        "One in Top-2 (%)": 86.97,
+        "One in Top-3 (%)": 92.98
+      },
+      {
+        "Both in Top-2 (%)": 29.82,
+        "Both in Top-3 (%)": 47.62,
+        "Method": "Residual Sub (lam=0.8)",
+        "One in Top-2 (%)": 86.22,
+        "One in Top-3 (%)": 91.98
+      },
+      {
+        "Both in Top-2 (%)": 26.82,
+        "Both in Top-3 (%)": 43.86,
+        "Method": "Residual Sub (lam=1.0)",
+        "One in Top-2 (%)": 85.71,
+        "One in Top-3 (%)": 90.98
+      },
+      {
+        "Both in Top-2 (%)": 23.31,
+        "Both in Top-3 (%)": 36.59,
+        "Method": "Residual Sub (lam=1.2)",
+        "One in Top-2 (%)": 84.71,
+        "One in Top-3 (%)": 89.47
+      },
+      {
+        "Both in Top-2 (%)": 19.3,
+        "Both in Top-3 (%)": 31.58,
+        "Method": "Residual Sub (lam=1.5)",
+        "One in Top-2 (%)": 83.21,
+        "One in Top-3 (%)": 86.97
+      }
+    ],
+    "mixed_399_routeA_mixup_bce": [
+      {
+        "Both@2": 26.07,
+        "Both@3": 38.1,
+        "Method": "EffNet-B0 (Pretrained Zero-Shot)",
+        "One@2": 83.21,
+        "One@3": 88.97
+      },
+      {
+        "Both@2": 22.06,
+        "Both@3": 38.1,
+        "Method": "EffNet-B0 Finetuned (Purebred CE)",
+        "One@2": 80.7,
+        "One@3": 86.97
+      },
+      {
+        "Both@2": 22.81,
+        "Both@3": 35.09,
+        "Method": "EffNet-B0 Finetuned (Mixup + BCE)",
+        "One@2": 77.94,
+        "One@3": 82.96
+      }
+    ],
+    "mixed_399_selective_prediction": [
+      {
+        "Both@2 (%)": 32.77,
+        "Both@3 (%)": 53.78,
+        "Coverage (%)": 30,
+        "One@2 (%)": 97.48,
+        "Samples": 119
+      },
+      {
+        "Both@2 (%)": 35.68,
+        "Both@3 (%)": 58.79,
+        "Coverage (%)": 50,
+        "One@2 (%)": 95.98,
+        "Samples": 199
+      },
+      {
+        "Both@2 (%)": 35.48,
+        "Both@3 (%)": 57.35,
+        "Coverage (%)": 70,
+        "One@2 (%)": 96.06,
+        "Samples": 279
+      },
+      {
+        "Both@2 (%)": 34.22,
+        "Both@3 (%)": 56.05,
+        "Coverage (%)": 85,
+        "One@2 (%)": 93.22,
+        "Samples": 339
+      },
+      {
+        "Both@2 (%)": 31.08,
+        "Both@3 (%)": 52.38,
+        "Coverage (%)": 100,
+        "One@2 (%)": 89.97,
+        "Samples": 399
+      }
+    ],
+    "mixed_399_siglip_so400m_results": [
+      {
+        "Both@2": 35.84,
+        "Both@3": 55.14,
+        "Method": "SigLIP-SO400M-384 (lam=0.0)",
+        "One@2": 91.73,
+        "One@3": 96.49
+      },
+      {
+        "Both@2": 35.59,
+        "Both@3": 54.64,
+        "Method": "SigLIP-SO400M-384 (lam=0.5)",
+        "One@2": 91.23,
+        "One@3": 95.99
+      },
+      {
+        "Both@2": 35.09,
+        "Both@3": 56.39,
+        "Method": "Fused Residual (SO400M+CLIP-L, lam=0.4)",
+        "One@2": 90.23,
+        "One@3": 95.99
+      },
+      {
+        "Both@2": 36.59,
+        "Both@3": 55.39,
+        "Method": "Fused Residual (SO400M+CLIP-L, lam=0.5)",
+        "One@2": 89.97,
+        "One@3": 95.74
+      },
+      {
+        "Both@2": 36.84,
+        "Both@3": 54.89,
+        "Method": "Fused Residual (SO400M+CLIP-L, lam=0.6)",
+        "One@2": 89.47,
+        "One@3": 95.49
+      }
+    ],
+    "mixed_399_siglip_tri_ensemble": [
+      {
+        "Both in Top-2 (%)": 27.57,
+        "Both in Top-3 (%)": 49.37,
+        "Method": "SigLIP-Base (Zero-Shot)",
+        "One in Top-2 (%)": 90.23,
+        "One in Top-3 (%)": 94.74
+      },
+      {
+        "Both in Top-2 (%)": 30.58,
+        "Both in Top-3 (%)": 50.38,
+        "Method": "0.5 SigLIP + 0.5 CLIP-L/14",
+        "One in Top-2 (%)": 89.72,
+        "One in Top-3 (%)": 94.74
+      },
+      {
+        "Both in Top-2 (%)": 30.08,
+        "Both in Top-3 (%)": 48.12,
+        "Method": "0.5 SigLIP + 0.5 EffNet-B0",
+        "One in Top-2 (%)": 87.97,
+        "One in Top-3 (%)": 93.73
+      },
+      {
+        "Both in Top-2 (%)": 30.08,
+        "Both in Top-3 (%)": 50.13,
+        "Method": "Tri-Ensemble (SigLIP+CLIP-L+EffNet)",
+        "One in Top-2 (%)": 89.47,
+        "One in Top-3 (%)": 94.49
+      },
+      {
+        "Both in Top-2 (%)": 30.33,
+        "Both in Top-3 (%)": 50.63,
+        "Method": "Weighted Tri (0.4 Sig + 0.3 C + 0.3 E)",
+        "One in Top-2 (%)": 89.72,
+        "One in Top-3 (%)": 94.74
+      }
+    ],
+    "mixed_399_so400m_tta_results": [
+      {
+        "Both@2": 38.1,
+        "Both@3": 55.39,
+        "Method": "SigLIP-SO400M + Prompt Ens.",
+        "One@2": 91.48,
+        "One@3": 96.74
+      },
+      {
+        "Both@2": 37.84,
+        "Both@3": 56.64,
+        "Method": "SigLIP-SO400M + Prompt Ens. + Flip TTA",
+        "One@2": 91.73,
+        "One@3": 96.74
+      },
+      {
+        "Both@2": 37.34,
+        "Both@3": 57.14,
+        "Method": "Fused Residual (SO400M-TTA + CLIP-L, lam=0.4)",
+        "One@2": 90.73,
+        "One@3": 95.99
+      },
+      {
+        "Both@2": 37.59,
+        "Both@3": 57.39,
+        "Method": "Fused Residual (SO400M-TTA + CLIP-L, lam=0.5)",
+        "One@2": 90.73,
+        "One@3": 95.74
+      },
+      {
+        "Both@2": 36.59,
+        "Both@3": 56.64,
+        "Method": "Fused Residual (SO400M-TTA + CLIP-L, lam=0.6)",
+        "One@2": 90.48,
+        "One@3": 95.99
+      }
+    ],
+    "mixed_399_vlm_120breed": [
+      {
+        "Both@2": 4.51,
+        "Both@3": 8.77,
+        "Method (120-Breed)": "CLIP-L/14 (lam=0.0)",
+        "One@2": 55.64,
+        "One@3": 64.66
+      },
+      {
+        "Both@2": 1.75,
+        "Both@3": 4.01,
+        "Method (120-Breed)": "CLIP-L/14 (lam=0.5)",
+        "One@2": 47.62,
+        "One@3": 53.63
+      },
+      {
+        "Both@2": 8.02,
+        "Both@3": 17.04,
+        "Method (120-Breed)": "SigLIP-SO400M-384 (lam=0.0)",
+        "One@2": 61.9,
+        "One@3": 72.68
+      },
+      {
+        "Both@2": 5.26,
+        "Both@3": 12.03,
+        "Method (120-Breed)": "SigLIP-SO400M-384 (lam=0.5)",
+        "One@2": 57.89,
+        "One@3": 70.43
+      },
+      {
+        "Both@2": 5.51,
+        "Both@3": 10.28,
+        "Method (120-Breed)": "Fused Residual (SO400M+CLIP-L, lam=0.4)",
+        "One@2": 60.15,
+        "One@3": 68.67
+      },
+      {
+        "Both@2": 4.51,
+        "Both@3": 9.52,
+        "Method (120-Breed)": "Fused Residual (SO400M+CLIP-L, lam=0.5)",
+        "One@2": 59.65,
+        "One@3": 67.42
+      }
+    ],
+    "mixed_400_summary": [
+      {
+        "At least one in Top-2 (%)": 55.89,
+        "At least one in Top-3 (%)": 66.17,
+        "Both in Top-2 (%)": 4.51,
+        "Both in Top-3 (%)": 8.02,
+        "Images": 399,
+        "Model": "MobileNetV2"
+      },
+      {
+        "At least one in Top-2 (%)": 57.39,
+        "At least one in Top-3 (%)": 65.91,
+        "Both in Top-2 (%)": 6.02,
+        "Both in Top-3 (%)": 10.03,
+        "Images": 399,
+        "Model": "ResNet18"
+      },
+      {
+        "At least one in Top-2 (%)": 57.64,
+        "At least one in Top-3 (%)": 65.66,
+        "Both in Top-2 (%)": 4.51,
+        "Both in Top-3 (%)": 10.53,
+        "Images": 399,
+        "Model": "EfficientNet-B0"
+      }
+    ]
+  },
+  "verification": {
+    "all_imagenet_method_vocabulary_groups_have_399_rows": true,
+    "initial_summary_recomputed_from_predictions": true,
+    "limitations": [
+      "The source export begins with 400 annotation rows but contains 399 successfully evaluated images.",
+      "Most VLM, fusion, TTA, grouping, and fine-tuning tables retain aggregate values only and cannot be independently recomputed per sample.",
+      "The 24-class ImageNet detail export does not retain the third predicted label or one-label Top-3 flag.",
+      "The exact execution revision, dependency versions, GPU model, and command were not retained.",
+      "These imported values have not yet been reproduced by the repository benchmark runner."
+    ],
+    "qwen_rows_with_nonempty_raw_output": 399,
+    "recomputed_initial_summary": [
+      {
+        "both_top2_percent": 4.51,
+        "both_top3_percent": 10.53,
+        "model": "EfficientNet-B0",
+        "one_top2_percent": 57.64,
+        "one_top3_percent": 65.66,
+        "samples": 399
+      },
+      {
+        "both_top2_percent": 4.51,
+        "both_top3_percent": 8.02,
+        "model": "MobileNetV2",
+        "one_top2_percent": 55.89,
+        "one_top3_percent": 66.17,
+        "samples": 399
+      },
+      {
+        "both_top2_percent": 6.02,
+        "both_top3_percent": 10.03,
+        "model": "ResNet18",
+        "one_top2_percent": 57.39,
+        "one_top3_percent": 65.91,
+        "samples": 399
+      }
+    ]
+  }
+}
