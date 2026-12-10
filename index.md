@@ -1,5 +1,6 @@
 # A Dog Breed Recognition System
 **CS 566 Final Project**
+
 Xuechen Jin, Zhibin Shen, Zhuoran Peng, Xiangyi Peng
 
 ## Contents
@@ -21,3 +22,14 @@ There are three main challenges in building this system:
 3. For mixed-breed dogs, one breed's characteristics can be much more noticeable than the others, making the less dominant breed harder to identify.
 
 ## Motivation
+The reason we wanted to conduct this research is may mixed-breed dogs in shelters can give adopters the wrong expectation based on their appearance. As a result, some dogs may be returned to shelters when adopters realize that their actual behavior and needs do not match their expectations. For example, a dog may look like a Labrador, but actually have a large proportion of Husky in its genetic. An adopter might expect a calm and loyal companion, while the dog may actually be very energetic and require much more time and effort to take care of. 
+
+We hope that by making more accurate predictions of mixed-breed dogs, our system can help shelters set more realistic expectations and provide better care recommendations to adopters, and eventually reducing the chances of dogs being return to shelters.
+
+
+
+
+
+
+
+
