@@ -26,6 +26,12 @@ The reason we wanted to conduct this research is may mixed-breed dogs in shelter
 
 We hope that by making more accurate predictions of mixed-breed dogs, our system can help shelters set more realistic expectations and provide better care recommendations to adopters, and eventually reducing the chances of dogs being return to shelters.
 
+## Datasets
+Our dataset is divided into two categories: purebred dogs and mixed-breed dogs.
+
+**Purebred dogs**: We used a subset of 24 breeds from the public Stanford Dogs dataset for training. Each image has only one breed label. For the purebred baseline model, we used 1,206 training images, 259 validation images, and 258 test images. For fine-tuning the VLM adapter, we used approximately 1,900 images. 
+**Mixed-Breed dogs**: We used an external mixed-breed dog dataset containing 399 images across 20 crossbreed types made up of 24 parent breeds. Each image is labeled with two parent breeds.
+
 
 
 
