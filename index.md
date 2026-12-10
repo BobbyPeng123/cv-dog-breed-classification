@@ -33,8 +33,18 @@ Our dataset is divided into two categories: purebred dogs and mixed-breed dogs.
 
 **Mixed-Breed dogs**: We used an external mixed-breed dog dataset containing 399 images across 20 crossbreed types made up of 24 parent breeds. Each image is labeled with two parent breeds.
 
+## Problems Encountered
 
+## Lessons Learned and Future Work
+**Lessons we learned:**
 
+- Pretrained features improve classification performance significantly.
+- Single-label classification is not suitable for mixed-breed dogs. Softmax tends to assign most of the probability to the dominant parent breed, making it difficult for the second parent breed to appear in the top predictions.
+
+**Future work:**
+
+- Evaluate the system on a larger database with DNA-verified breed labels would be helpful.
+- Observe and understand how shelter staff and adopters handle uncertain prediction results. 
 
 
 
