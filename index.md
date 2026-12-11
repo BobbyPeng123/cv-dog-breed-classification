@@ -11,7 +11,9 @@ Xuechen Jin, Zhibin Shen, Zhuoran Peng, Xiangyi Peng
 - [Implementation](#implementation)
 - [Results](#results)
 - [Problems Encountered](#problems-encountered)
+- [Evaluation Limitations](#evaluation-limitations)
 - [Lessons Learned and Future Work](#lessons-learned-and-future-work)
+- [Project Resources](#project-resources)
 
 ## Problem Statement
 The goal of this project is to build a dog breed recognition system. Given a photo of a dog, the system estimates the most likely breed or combination of breeds based on its appearance. The system is designed to help animal shelters better understand a dog's possible breed, so they can provide adopters with more accurate expectations and adoption recommendations.
@@ -60,6 +62,15 @@ Input image -> SigLIP2 Top-6 candidate pairs -> Qwen3-VL forward/reverse review 
 
 Before scaling to the full mixed-breed benchmark, we ran a preliminary feasibility study on a 10-breed purebred subset from Stanford Dogs and a 60-image mixed-breed pilot. Comparing handcrafted features (HOG + SVM) against pretrained CNN features (MobileNetV2, ResNet18, and EfficientNet-B0), alongside randomly initialized controls, confirmed that pretrained visual representations substantially outperform classical features on fine-grained breed recognition. However, the 60-image pilot immediately revealed that single-label classifiers struggle to recover both parents on mixed breeds, motivating our 399-image benchmark and multimodal approaches below.
 
+| Preliminary Experiment | Key Result |
+| :--- | :--- |
+| HOG + SVM (10 purebreds) | 20.54% accuracy |
+| Random-Init ResNet18 (3-seed mean) | 21.83% accuracy |
+| Pretrained EfficientNet-B0 (10 purebreds) | 92.64% accuracy |
+| 60-Image Mixed-Breed Pilot (Best: ResNet18) | 56.7% Both@2 / 73.3% Both@3 |
+
+Pretraining produced a massive gain on purebred recognition, but strong purebred accuracy did not translate into reliable recovery of both parents on mixed-breed images.
+
 ### 1. Training-Free Progression and Negative Controls (399 Mixed-Breed Images)
 
 | Stage / Method | Vocab | Both@2 | Both@3 | One@2 | One@3 |
@@ -82,6 +93,8 @@ Before scaling to the full mixed-breed benchmark, we ran a preliminary feasibili
 | Frozen SigLIP2 + Qwen3-VL (Baseline) | 46.87% | 89.72% | 62.16% |
 | **Purebred Fine-Tuned SigLIP2 + Qwen3-VL** | **50.38%** | **91.23%** | **66.67%** |
 
+*Note: Results above are from our two-stage experiment run; repository artifacts and scripts are currently being consolidated.*
+
 ### 3. Practical Shelter Impact: AKC Functional Groups and Selective Abstention
 
 - **AKC 6 Functional Groups:** Mapping predictions into six AKC groups raises accuracy to **76.94% Both@3** and **99.75% One@3**, with strong recall across major shelter categories, including Sporting at 91.3%, Working at 90.6%, and Toy at 89.2%.
@@ -95,11 +108,25 @@ Before scaling to the full mixed-breed benchmark, we ran a preliminary feasibili
 ![Selective Prediction with Entropy-Based Abstention](images/fig_selective_prediction.png)
 *Figure 5: Coverage-performance trade-off when high-entropy predictions are deferred for human review.*
 
+### Key Findings
+
+- **Vocabulary scope matters:** Narrowing EfficientNet-B0 from the full 120-breed vocabulary to the 24 relevant parent breeds boosts Both@2 from 4.51% to 26.07%.
+- **Standard fine-tuning is not automatically better:** Purebred Cross-Entropy (22.06%) and pixel-level Mixup (22.81%) both underperform the pretrained 24-breed baseline (26.07%).
+- **Direct multimodal prompting is weak without retrieval:** Prompting Qwen2.5-VL directly reaches only 14.79% Both@2.
+- **Residual decoupling primarily helps Top-3 recovery:** Subtracting the Top-1 direction lifts Both@3 from 55.39% to 57.39%, with a minor trade-off on Both@2 (38.10% to 37.59%).
+- **Coarser care attributes are far more reliable:** Mapping breeds to AKC groups (76.94% Both@3 / 99.75% One@3), size, and coat type is much more dependable for shelter workflows than exact breed pairs.
+- **Selective abstention creates a practical safety net:** Deferring the 30% most uncertain cases to human review raises One@2 on the remaining 70% from 89.97% to 96.06%.
+
 ## Problems Encountered
 - **Dominant-Parent Suppression:** Prominent traits from one parent—such as coat texture or ear shape—often overwhelm evidence of the secondary parent in single-label classifiers. Switching to independent scoring with SigLIP and residual subtraction helps recover secondary-parent signals.
 - **Boundary Condition of Residual Subtraction:** Residual subtraction relies on an accurate Top-1 prediction. In the broader **120-breed vocabulary**, where Top-1 accuracy is much lower, subtracting an incorrect Top-1 direction degrades Both@3 from 17.04% to 12.03%.
 - **Lookalike Breeds and Top-K Coverage:** Visually similar breeds, such as Huskies and Malamutes, can crowd out a true parent in strict Top-1 or Top-2 rankings, making Top-3 outputs and AKC functional grouping more reliable in practice.
 - **Uncertain Samples and Non-DNA Labels:** Web-sourced mixed-breed labels rely on owner or breeder reports rather than DNA tests. Ambiguous photos caused by pose, lighting, or weak secondary traits still require human review through selective abstention rather than overconfident predictions.
+
+## Evaluation Limitations
+
+- **Exploratory Tuning on the 399-Image Set:** Multiple prompt templates, fusion weights, and residual strengths were compared on the same 399-image collection. These numbers should therefore be interpreted as exploratory comparisons rather than performance on an independently held-out final test set.
+- **Historical Aggregate Exports:** Some earlier VLM runs retained only aggregate summary metrics rather than full per-image logs, which limits sample-level recomputation for those specific baselines.
 
 ## Lessons Learned and Future Work
 **Lessons we learned:**
@@ -111,6 +138,15 @@ Before scaling to the full mixed-breed benchmark, we ran a preliminary feasibili
 
 - Evaluate the system on a larger dataset with DNA-verified ancestry labels.
 - Study how shelter staff and adopters use Top-K and functional-group predictions, and route uncertain cases to human review in real adoption workflows.
+
+## Project Resources
+
+- **GitHub Repository:** [BobbyPeng123/cv-dog-breed-classification](https://github.com/BobbyPeng123/cv-dog-breed-classification)
+- **Main Benchmark Entry Point:** [`src/run_mixed_breed_benchmark.py`](https://github.com/BobbyPeng123/cv-dog-breed-classification/blob/main/src/run_mixed_breed_benchmark.py)
+- **Benchmark Configuration:** [`configs/mixed_breed_benchmark.json`](https://github.com/BobbyPeng123/cv-dog-breed-classification/blob/main/configs/mixed_breed_benchmark.json)
+- **399-Image Benchmark Metrics:** [`results/mixed_breed_benchmark/exploratory-export-399/metrics.json`](https://github.com/BobbyPeng123/cv-dog-breed-classification/blob/main/results/mixed_breed_benchmark/exploratory-export-399/metrics.json)
+- **399-Image Sample-Level Predictions:** [`results/mixed_breed_benchmark/exploratory-export-399/predictions.csv`](https://github.com/BobbyPeng123/cv-dog-breed-classification/blob/main/results/mixed_breed_benchmark/exploratory-export-399/predictions.csv)
+- **Datasets:** [Stanford Dogs Dataset](https://vision.stanford.edu/aditya86/ImageNetDogs/) for purebred training and the [external mixed-breed dataset](https://github.com/luciaharley/pytorch-dog-classifier) for evaluation.
 
 
 
