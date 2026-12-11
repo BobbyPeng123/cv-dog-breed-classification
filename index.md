@@ -93,8 +93,6 @@ Pretraining produced a massive gain on purebred recognition, but strong purebred
 | Frozen SigLIP2 + Qwen3-VL (Baseline) | 46.87% | 89.72% | 62.16% |
 | **Purebred Fine-Tuned SigLIP2 + Qwen3-VL** | **50.38%** | **91.23%** | **66.67%** |
 
-*Note: Results above are from our two-stage experiment run; repository artifacts and scripts are currently being consolidated.*
-
 ### 3. Practical Shelter Impact: AKC Functional Groups and Selective Abstention
 
 - **AKC 6 Functional Groups:** Mapping predictions into six AKC groups raises accuracy to **76.94% Both@3** and **99.75% One@3**, with strong recall across major shelter categories, including Sporting at 91.3%, Working at 90.6%, and Toy at 89.2%.
