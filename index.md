@@ -56,16 +56,21 @@ Input image -> SigLIP2 Top-6 candidate pairs -> Qwen3-VL forward/reverse review 
 - **Shelter-Oriented Grouping and Abstention:** We map the 24 parent breeds into six AKC functional categories—Sporting, Working, Toy, Herding, Non-Sporting, and Hound/Terrier—and evaluate entropy-based **selective abstention**, deferring the most uncertain predictions to human review.
 
 ## Results
+### Preliminary Feasibility Check (Purebred Baselines and 60-Image Pilot)
+
+Before scaling to the full mixed-breed benchmark, we ran a preliminary feasibility study on a 10-breed purebred subset from Stanford Dogs and a 60-image mixed-breed pilot. Comparing handcrafted features (HOG + SVM) against pretrained CNN features (MobileNetV2, ResNet18, and EfficientNet-B0), alongside randomly initialized controls, confirmed that pretrained visual representations substantially outperform classical features on fine-grained breed recognition. However, the 60-image pilot immediately revealed that single-label classifiers struggle to recover both parents on mixed breeds, motivating our 399-image benchmark and multimodal approaches below.
+
 ### 1. Training-Free Progression and Negative Controls (399 Mixed-Breed Images)
 
 | Stage / Method | Vocab | Both@2 | Both@3 | One@2 | One@3 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Stage 0: Supervised CNN Baseline (EfficientNet-B0) | 120-Breed | 4.51% | 8.27% | — | — |
-| Stage 1: Supervised CNN Fine-Tuned (EfficientNet-B0) | 24-Breed | 26.07% | 37.84% | 81.20% | 91.23% |
+| Stage 0: Supervised CNN Baseline (EfficientNet-B0) | 120-Breed | 4.51% | 10.53% | — | — |
+| Stage 1: Supervised CNN Pretrained (EfficientNet-B0) | 24-Breed | 26.07% | 38.10% | 83.21% | 88.97% |
+| Stage 1 (Control): Supervised CNN Purebred CE | 24-Breed | 22.06% | 38.10% | 80.70% | 86.97% |
 | Negative Control: Direct Qwen2.5-VL-3B Prompting | 24-Breed | 14.79% | — | — | — |
-| Negative Control: Pixel-Level Mixup + BCE | 24-Breed | 23.31% | 34.84% | — | — |
-| Training-Free: SigLIP-SO400M-384 (Independent Scoring) | 24-Breed | 38.10% | 55.39% | 89.97% | 96.49% |
-| **Training-Free: SigLIP + CLIP Fusion + Residual (lambda=0.5)** | **24-Breed** | **38.10%** | **57.39%** | **90.73%** | **97.24%** |
+| Negative Control: Pixel-Level Mixup + BCE | 24-Breed | 22.81% | 35.09% | — | — |
+| Training-Free: SigLIP-SO400M-384 (Prompt Ensemble) | 24-Breed | 38.10% | 55.39% | 91.48% | 96.74% |
+| **Training-Free: SigLIP + CLIP Fusion + Residual (lambda=0.5)** | **24-Breed** | **37.59%** | **57.39%** | **90.73%** | **95.74%** |
 
 ![Five-Paradigm Comparison on 24-Breed Vocabulary](images/fig_24breed_5paradigms_summary.png)
 *Figure 3: Comparison across five modeling paradigms on the 399 mixed-breed test set.*
@@ -86,6 +91,9 @@ Input image -> SigLIP2 Top-6 candidate pairs -> Qwen3-VL forward/reverse review 
 
 ![AKC 6 Functional Group Recall](images/fig_akc_group_recall.png)
 *Figure 4: Top-3 recall across the six AKC functional groups on the 399 mixed-breed images.*
+
+![Selective Prediction with Entropy-Based Abstention](images/fig_selective_prediction.png)
+*Figure 5: Coverage-performance trade-off when high-entropy predictions are deferred for human review.*
 
 ## Problems Encountered
 - **Dominant-Parent Suppression:** Prominent traits from one parent—such as coat texture or ear shape—often overwhelm evidence of the secondary parent in single-label classifiers. Switching to independent scoring with SigLIP and residual subtraction helps recover secondary-parent signals.
