@@ -67,3 +67,6 @@ Thumbs.db
 # Locally generated error-analysis views
 results/hog_svm/error_analysis/errors.html
 results/hog_svm/error_analysis/summary.json
+
+# Local mixed-breed benchmark execution checks
+results/mixed_breed_benchmark/smoke/
