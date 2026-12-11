@@ -34,28 +34,64 @@ Our dataset is divided into two categories: purebred dogs and mixed-breed dogs.
 **Mixed-Breed dogs**: We used an external mixed-breed dog dataset containing 399 images across 20 crossbreed types made up of 24 parent breeds. Each image is labeled with two parent breeds.
 
 ## Approach
-To recognize breeds from a single photo, especially for mixed-breed dogs, we explore both training-free vision-language methods and two-stage multimodal retrieval with reranking. Standard single-label classifiers assign probability to one class, so a dominant parent can overshadow the secondary parent in a mixed-breed image.
+To recognize breeds from a single photo—especially for mixed-breed dogs—we explore both **training-free vision-language methods** and a **two-stage multimodal retrieval and reranking pipeline**. Standard single-label classifiers use Softmax to force probability mass onto one class, which often causes a visually dominant parent to overshadow the secondary parent in mixed-breed images.
 
-Our training-free approach uses SigLIP for independent breed scoring instead of mutually exclusive Softmax probabilities. Feature residual subtraction reduces the dominant Top-1 direction and helps expose secondary-parent traits. We also test a two-stage pipeline in which a fine-tuned SigLIP2 model proposes likely breed pairs and a frozen Qwen3-VL model reviews the candidates alongside their combined scores. Finally, we map fine-grained breed predictions into six AKC functional groups to make the output more useful for shelters.
+1. **Training-Free Residual Decoupling:** We switch from mutually exclusive Softmax classifiers to Sigmoid-based contrastive vision-language models (**SigLIP**), allowing each breed to be scored independently. To further surface secondary-parent traits, we apply **feature residual subtraction**, removing the dominant Top-1 breed direction from the image embedding before reranking the remaining candidates.
+2. **Two-Stage VLM Retrieval and Reranking:** We fine-tune a lightweight **SigLIP2** adapter to shortlist the top candidate breed pairs, then pass those candidates to a frozen **Qwen3-VL** model for visual-semantic verification and score fusion.
+3. **Shelter-Oriented Functional Grouping:** Because fine-grained breed identification has an inherent visual ceiling, we map the 24 parent breeds into **six AKC functional groups**, as well as size and coat categories, to provide practical guidance on energy level and daily care needs.
+
+![Qualitative Case Study: Dominant-Parent Suppression and Lookalike Confusion](images/fig_case_study_grid.png)
+*Figure 1: Qualitative examples from EfficientNet-B0 on mixed-breed photos. While golden_labrador and mal_shi recover both parents in Top-2, labradoodle is dominated by standard poodle (96.4%), and pomsky has Siberian Husky (96.2%) paired with lookalike Malamute (2.6%) instead of Pomeranian.*
+
+```text
+Input image -> SigLIP2 Top-6 candidate pairs -> Qwen3-VL forward/reverse review -> score fusion -> final breed pair
+```
+*Figure 2: Overview of the two-stage SigLIP2 and Qwen3-VL pipeline.*
 
 ## Implementation
-- **Purebred and baseline models:** We train purebred classification baselines on a 1,206-image training split, with 259 validation and 258 test images. We also use 4,250 purebred images for 24-breed CNN fine-tuning and approximately 1,900 Stanford Dogs images for VLM adapter tuning.
-- **Evaluation protocol:** We evaluate on 399 valid mixed-breed photos covering 20 crossbreed types and 24 parent breeds. Both@K measures whether both parent breeds appear in the Top-K predictions, while One@K measures whether at least one parent appears.
-- **Training-free residual decoupling:** We combine SigLIP-SO400M-384 prompt ensembling and horizontal-flip test-time augmentation with CLIP ViT-L/14 feature fusion. We subtract the Top-1 breed direction from the image representation and rerank the remaining candidates.
-- **Two-stage VLM pipeline:** A fine-tuned SigLIP2 adapter ranks candidate pairs across the 24 parent breeds. We shortlist the top six pairs for each image, ask frozen Qwen3-VL to review them, and fuse the two models' scores.
-- **Shelter-oriented grouping:** We map the 24 parent breeds into six AKC functional categories and measure both-parent and one-parent recovery at Top-2 and Top-3.
+- **Purebred and Baseline Models:** We train purebred classification baselines on a 1,206-image training split, with 259 validation and 258 test images. For 24-breed mixed-dog evaluation, we fine-tune six supervised CNN/ViT backbones (**MobileNetV2, ResNet18, ResNet50, EfficientNet-B0, ConvNeXt-Tiny, and ViT-B/16**) on 4,250 Stanford Dogs purebred images using Cross-Entropy for five epochs. We also test pixel-level Mixup with Binary Cross-Entropy as a negative control.
+- **Evaluation Protocol:** We evaluate on **399 valid mixed-breed photos** covering 20 crossbreed types and 24 parent breeds. **Both@K** measures whether both true parent breeds appear in the Top-K predictions, accounting for sub-breed equivalence such as toy, miniature, and standard poodle. **One@K** measures whether at least one parent appears.
+- **Training-Free Residual Decoupling:** We combine **SigLIP-SO400M-384**, using five-template prompt ensembling and horizontal-flip test-time augmentation, with **CLIP ViT-L/14** feature fusion. Given an L2-normalized image embedding `v` and the Top-1 breed text embedding `t1`, we compute `v_res = normalize(v - lambda * (v dot t1) * t1)` with `lambda = 0.5`, then rerank all remaining candidates using cosine similarity against `v_res`.
+- **Two-Stage VLM Pipeline:** We fine-tune a lightweight **SigLIP2 adapter with 43,648 trainable parameters** on **1,919 single-label purebred photos** from Stanford Dogs. At inference time, the model scores both the full image and a dog crop against all 276 possible pairs of the 24 parent breeds and shortlists the **Top-6 pairs**. A frozen **Qwen3-VL** model reviews those candidates in both **forward and reverse order** to reduce position bias, and we fuse both models' scores to select the final pair.
+- **Shelter-Oriented Grouping and Abstention:** We map the 24 parent breeds into six AKC functional categories—Sporting, Working, Toy, Herding, Non-Sporting, and Hound/Terrier—and evaluate entropy-based **selective abstention**, deferring the most uncertain predictions to human review.
 
 ## Results
-- **Baselines and negative controls:** On the 399 mixed-breed images, single-label CNN baselines reach at most 26.07% Both@2. Direct Qwen-VL prompting reaches 14.79% Both@2, while pixel-level Mixup fine-tuning reaches 23.31% Both@2.
-- **Training-free residual decoupling:** Independent scoring with residual subtraction and feature fusion raises both-parent Top-3 recovery from 38.10% to 57.39%.
-- **Two-stage SigLIP2 and Qwen3-VL:** The fine-tuned SigLIP2 pipeline with Qwen3-VL review reaches 50.38% Both@2, 91.23% One@2, and 66.67% Both@3 on the 399 mixed-breed images, compared with 46.87% Both@2 for the frozen baseline.
-- **AKC functional groups:** Mapping predictions into six AKC groups reaches 76.94% Both@3 and 99.75% One@3. This coarser output can better support practical descriptions of likely size, energy level, and care needs.
+### 1. Training-Free Progression and Negative Controls (399 Mixed-Breed Images)
+
+| Stage / Method | Vocab | Both@2 | Both@3 | One@2 | One@3 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Stage 0: Supervised CNN Baseline (EfficientNet-B0) | 120-Breed | 4.51% | 8.27% | — | — |
+| Stage 1: Supervised CNN Fine-Tuned (EfficientNet-B0) | 24-Breed | 26.07% | 37.84% | 81.20% | 91.23% |
+| Negative Control: Direct Qwen2.5-VL-3B Prompting | 24-Breed | 14.79% | — | — | — |
+| Negative Control: Pixel-Level Mixup + BCE | 24-Breed | 23.31% | 34.84% | — | — |
+| Training-Free: SigLIP-SO400M-384 (Independent Scoring) | 24-Breed | 38.10% | 55.39% | 89.97% | 96.49% |
+| **Training-Free: SigLIP + CLIP Fusion + Residual (lambda=0.5)** | **24-Breed** | **38.10%** | **57.39%** | **90.73%** | **97.24%** |
+
+![Five-Paradigm Comparison on 24-Breed Vocabulary](images/fig_24breed_5paradigms_summary.png)
+*Figure 3: Comparison across five modeling paradigms on the 399 mixed-breed test set.*
+
+### 2. Two-Stage SigLIP2 and Qwen3-VL Pipeline (399 Mixed-Breed Images)
+
+| Configuration | Both@2 | One@2 | Both@3 |
+| :--- | :---: | :---: | :---: |
+| Frozen SigLIP2 + Qwen3-VL (Baseline) | 46.87% | 89.72% | 62.16% |
+| **Purebred Fine-Tuned SigLIP2 + Qwen3-VL** | **50.38%** | **91.23%** | **66.67%** |
+
+### 3. Practical Shelter Impact: AKC Functional Groups and Selective Abstention
+
+- **AKC 6 Functional Groups:** Mapping predictions into six AKC groups raises accuracy to **76.94% Both@3** and **99.75% One@3**, with strong recall across major shelter categories, including Sporting at 91.3%, Working at 90.6%, and Toy at 89.2%.
+- **Auxiliary Care Attributes:** Grouping by physical care traits achieves **87.97% Both@3 / 99.50% One@3** for **Size** and **96.99% Both@3 / 100.00% One@3** for **Coat** type.
+- **Why Top-3 Matters:** On visually confounded crosses such as **Pomsky** (Pomeranian and Siberian Husky), lookalike Malamutes frequently take the second slot. Expanding from Top-2 to Top-3 raises Pomsky both-parent recall from **15% to 75%**.
+- **Selective Abstention:** Using prediction entropy to defer the **30% most uncertain samples** to manual review raises **One@2** on the remaining 70% from 89.97% to **96.06%**, and raises **Both@3** from 52.38% to **57.35%**.
+
+![AKC 6 Functional Group Recall](images/fig_akc_group_recall.png)
+*Figure 4: Top-3 recall across the six AKC functional groups on the 399 mixed-breed images.*
 
 ## Problems Encountered
-- **Dominant-parent suppression:** Prominent traits from one parent, such as coat texture or color, often suppress evidence of the secondary parent in single-label predictions. Residual subtraction and independent breed scoring help recover less dominant traits.
-- **Lookalike breeds and Top-K coverage:** Visually similar breeds, such as Huskies and Malamutes, can crowd out a true parent in strict Top-1 or Top-2 rankings. Top-3 predictions and functional-group mapping provide more useful coverage.
-- **Uncertain samples:** Some photos remain ambiguous because of pose, lighting, occlusion, or weak secondary-parent traits. High-uncertainty cases should be deferred for human review rather than presented as confident predictions.
-- **Label and vocabulary limits:** The mixed-breed labels come from external web sources rather than DNA tests. Results also depend on whether evaluation uses the 24-parent vocabulary or a broader breed vocabulary, so they should not be interpreted as verified ancestry estimates.
+- **Dominant-Parent Suppression:** Prominent traits from one parent—such as coat texture or ear shape—often overwhelm evidence of the secondary parent in single-label classifiers. Switching to independent scoring with SigLIP and residual subtraction helps recover secondary-parent signals.
+- **Boundary Condition of Residual Subtraction:** Residual subtraction relies on an accurate Top-1 prediction. In the broader **120-breed vocabulary**, where Top-1 accuracy is much lower, subtracting an incorrect Top-1 direction degrades Both@3 from 17.04% to 12.03%.
+- **Lookalike Breeds and Top-K Coverage:** Visually similar breeds, such as Huskies and Malamutes, can crowd out a true parent in strict Top-1 or Top-2 rankings, making Top-3 outputs and AKC functional grouping more reliable in practice.
+- **Uncertain Samples and Non-DNA Labels:** Web-sourced mixed-breed labels rely on owner or breeder reports rather than DNA tests. Ambiguous photos caused by pose, lighting, or weak secondary traits still require human review through selective abstention rather than overconfident predictions.
 
 ## Lessons Learned and Future Work
 **Lessons we learned:**

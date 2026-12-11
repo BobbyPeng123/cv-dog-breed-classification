@@ -64,6 +64,10 @@ Thumbs.db
 /annotations/
 /Annotation/
 
+# Static assets published by GitHub Pages
+!/images/
+!/images/*.png
+
 # Locally generated error-analysis views
 results/hog_svm/error_analysis/errors.html
 results/hog_svm/error_analysis/summary.json
